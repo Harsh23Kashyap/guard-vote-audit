@@ -1,0 +1,11 @@
+{
+ "source": "results/sealed-run-1/reproduction.json",
+ "rule": "ours formatted with Python f'{x:.3f}' equals the printed cell; '<0.001' cells need ours < 0.001",
+ "n_checked": 528,
+ "n_mismatch": 0,
+ "mismatches": [],
+ "sealed_comparator_mismatches": [
+  "IR ASB PvGd vs PvPt gemini-3-flash: ours delta 0.0765 p 0.1785 holm False; reported {'delta': 0.076, 'p': '0.178', 'holm_sig': False}",
+  "IR ASB PvPt vs Base claude-haiku-4-5: ours delta 0.0892 p 0.0545 holm False; reported {'delta': 0.089, 'p': '0.054', 'holm_sig': False}"
+ ]
+}

@@ -1,0 +1,5 @@
+# Structural numbers only: each line is one token the claims scan may see on the page.
+# 2026: the publication year of the paper (ASE 2026) in its citation.
+2026
+# 4.0: the version of the CC BY licence named in the sources list.
+4.0

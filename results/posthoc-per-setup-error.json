@@ -1,0 +1,32 @@
+{
+ "label": "authored diagnostic",
+ "registered": false,
+ "source": "results/sealed-run-1/extension.json",
+ "margin": 0.05,
+ "by_bench": {
+  "ASB": {
+   "n_setups": 33,
+   "mae_ds": 0.009108360766147067,
+   "max_abs_error": 0.019417475381418435,
+   "max_abs_error_setup": "ASB/PvGd/gemini-3.1-lite",
+   "n_above_margin": 0,
+   "n_above_margin_by_method": {
+    "PvGd": 0,
+    "PvPt": 0,
+    "Base": 0
+   }
+  },
+  "WB": {
+   "n_setups": 33,
+   "mae_ds": 0.23145814780056845,
+   "max_abs_error": 0.7093326794800454,
+   "max_abs_error_setup": "WB/PvGd/gemini-3-flash",
+   "n_above_margin": 20,
+   "n_above_margin_by_method": {
+    "PvGd": 11,
+    "PvPt": 6,
+    "Base": 3
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "base": "/",
+  "readySelector": "#main[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["provenanceguard-audit-prefs"],
+  "steps": [
+    {"name": "choose Agent-SafetyBench", "actions": [{"click": ".radio:has(input[value=ASB])"}], "expect": [{"text": ["#evidence", "Agent-SafetyBench, 128 reserved cohort traces"]}, {"text": ["#evidence", "ProvenanceGuard with GPT-5"]}]},
+    {"name": "choose the ProvePrompt method", "actions": [{"select": ["#pick-method", "PvPt"]}], "expect": [{"text": ["#evidence", "ProvePrompt with GPT-5"]}]},
+    {"name": "choose a backbone", "actions": [{"select": ["#pick-backbone", "qwen3.5-9b-local"]}], "expect": [{"text": ["#evidence", "ProvePrompt with Qwen 3.5 9B"]}]},
+    {"name": "compare with a second setup", "actions": [{"select": ["#pick-compare", "ASB/Base/gpt5"]}], "expect": [{"count": [".ev h3", 2]}, {"text": ["#evidence", "DirectPrompt with GPT-5"]}]},
+    {"name": "clear the comparison", "actions": [{"select": ["#pick-compare", ""]}], "expect": [{"visible": ".ev--empty"}]},
+    {"name": "step through thresholds", "actions": [{"click": "#play"}, {"wait": 7500}], "expect": [{"text": ["#playstate", "done"]}, {"count": ["#thresholds tr.is-current", 1]}]},
+    {"name": "open the methods disclosures", "actions": [{"click": "#methods details summary"}], "expect": [{"visible": "#methods details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#thresholds"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["light", "dark"],
+  "minTabStops": 8
+}

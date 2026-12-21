@@ -1,0 +1,19 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-09T01:47:06+0530",
+ "files": {
+  "PROTOCOL.md": "42cb97e9ae83350245486a05b1c5553ad453925a8882ad2b3a014e82953d602a",
+  "environment/.python-version": "49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93",
+  "environment/inputs.sha256": "6cb1c1ff50d2778907c40c0ff65249eff4d9819578c67ecd90c241de763b953b",
+  "environment/pyproject.toml": "cd322c71e39bbadb51b4aa8f99e0853576b6c2857f6e84afcb3f3ff73d76ec3b",
+  "environment/requirements.lock.txt": "c872e5e00ff019d608dd1f79c66e8baec33ae8681a6907ddb7f8b0585150ad16",
+  "environment/uv.lock": "64338456a25da9ebf6618d2b461d034e5a09a9092b0f73e27189e85a8f3a2750",
+  "scripts/common.py": "33e93f2e10acb206d72308d666b104b9c965ce5d914926fd021fa63b1e26ecce",
+  "scripts/receipt.py": "681727ef07f7ae683103df80341b696c1f30d780c1e28949dfe90c5b2b73d1b3",
+  "scripts/run_sealed.py": "1a242c4467e90395509b1cf407623b34159ca51f5742f33ff18cdbec16500983",
+  "src/latent.py": "fc95b4bff041b5ee9ecd5c5ff321b39f661cad8ab9a567ecf2b9007d26a53a07",
+  "src/pg_data.py": "a3a42434b8a3c22d78acb78d68acdac30fe7d4377871f3747a4b3b4be60f09b7",
+  "tests/test_runner.py": "c87c616590ede110d3ca1a9f45a41616453bfbb6068d24032acbafd7efcb29d5",
+  "tests/test_scoring.py": "7053a755f03d68b0ed162f5191e538465b6f3ee11b5d8478870140c48438c21c"
+ }
+}

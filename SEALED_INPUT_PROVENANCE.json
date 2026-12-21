@@ -1,0 +1,28 @@
+{
+  "original_frozen_files_unchanged": 15,
+  "original_seals_unchanged": 2,
+  "all_public_frozen_files_match_original_pins": true,
+  "frozen_paths": [
+    "AMENDMENT-3.md",
+    "PROTOCOL.md",
+    "environment/.python-version",
+    "environment/inputs.sha256",
+    "environment/pyproject.toml",
+    "environment/requirements.lock.txt",
+    "environment/uv.lock",
+    "scripts/amendment3_run.py",
+    "scripts/common.py",
+    "scripts/receipt.py",
+    "scripts/run_sealed.py",
+    "src/latent.py",
+    "src/pg_data.py",
+    "tests/test_runner.py",
+    "tests/test_scoring.py"
+  ],
+  "seal_paths": [
+    "results/amendment-3-freeze.json",
+    "results/freeze.json"
+  ],
+  "original_scientific_data_bytes_unchanged": true,
+  "public_protocol_restored": "The received public copy renamed only relative package directories; the exact original text contains no personal home paths and was restored without any seal or numeric change."
+}

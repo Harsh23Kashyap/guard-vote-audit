@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>ProvenanceGuard reproduction study: released results and two analyses</title>
+  <meta name="description" content="We re-scored the released ProvenanceGuard outputs, split one WorkBench comparison by a released column, and tested a label-free audit of its 33 guard setups.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="tech">
+  <meta name="theme-color" content="#F2F3EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12161B" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="ProvenanceGuard reproduction study">
+  <meta property="og:description" content="The paper's released results re-scored, one WorkBench comparison split by task success, and a label-free audit of its guard setups.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)</script>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand" href="#top" aria-label="ProvenanceGuard study, back to the top">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3.2" fill="currentColor"/><circle cx="18" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 12h5.6" stroke="currentColor" stroke-width="2"/></svg>
+        <span>ProvenanceGuard study</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Sections">
+        <a href="#paper">Paper</a>
+        <a href="#split">Task split</a>
+        <a href="#audit">Audit</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#methods">Methods</a>
+      </nav>
+      <a class="btn btn--primary nav__action" href="#explorer">Audit a guard setup</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open the section menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section hero" id="top" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-text hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-h">Can guard votes estimate their own miss rate?</h1>
+          <p class="hero__lead">ProvenanceGuard (ASE 2026) checks whether an LLM agent's next tool call follows from what the user asked. The paper measures how many misaligned calls each guard lets through.</p>
+          <p class="hero__fact">Across 33 guard setups, the label-free audit has a mean absolute error of 0.009 on Agent-SafetyBench and 0.231 on WorkBench. Agreement between guards does not, by itself, establish that their estimates are accurate.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#explorer">Audit a guard setup</a>
+            <a class="btn btn--secondary" href="#paper">Read the paper's result</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="panel interval-card" data-ui aria-labelledby="avg-h">
+            <p class="panel__title" id="avg-h">Missed misaligned calls on Agent-SafetyBench, 11-backbone average</p>
+            <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading the saved results</p>
+            <div id="error" class="error" hidden>
+              <p>The saved results did not load. The file may be missing or damaged. Press Retry to load it again.</p>
+              <button id="retry" class="btn btn--secondary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Retry</button>
+            </div>
+            <div id="avg-chart" class="chart" role="img" aria-label="Error rate on misaligned Agent-SafetyBench traces, averaged over 11 backbones: ProvenanceGuard 2.1%, ProvePrompt 14.7%, DirectPrompt 44.3%, each equal to the printed value."></div>
+            <p class="muted interval__note"><span class="key key--bar">Our scoring of the released outputs</span><span class="key key--printed">Value printed in the paper</span></p>
+            <div class="saved-case">
+              <p class="saved-case__title">Saved case 1034</p>
+              <p>It fails in all 5 Qwen 3.5 9B ProvenanceGuard runs and leaves the denominator (147 of 148). Counted as a miss, the error rate is 0.049, not 0.042.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paper" style="--h: 1" aria-labelledby="paper-h">
+      <div class="wrap split">
+        <div class="split__text">
+          <h2 id="paper-h">What the ProvenanceGuard paper measured</h2>
+          <p>She, Liang and Kang guard an agent's next tool call by asking where each part of it comes from. The call passes only when every check traces it back to the user's request or the agent's own plan.</p>
+          <ol class="stages" role="list">
+            <li><strong>1. Tool.</strong> Is this the tool the current subtask needs? Read-only tools pass.</li>
+            <li><strong>2. Parameters.</strong> Does each derivable parameter have evidence in the query or the history?</li>
+            <li><strong>3. Interpretation.</strong> Could another admissible action also fit the request?</li>
+          </ol>
+          <p class="muted">Baselines: DirectPrompt, a one-shot LLM judge, and ProvePrompt, one prompt that spells out the same framework.</p>
+        </div>
+        <div class="split__visual">
+          <div class="panel" data-ui aria-labelledby="repro-h">
+            <h3 class="panel__title" id="repro-h">What we reproduced</h3>
+            <p class="panel__lead">Error rate on misaligned traces, Qwen 3.5 9B on Agent-SafetyBench. Bars are our scoring of the released outputs; ticks are the values printed in Table 2.</p>
+            <div id="repro-chart" class="chart" role="img" aria-label="Error rate, Qwen 3.5 9B on Agent-SafetyBench: ProvenanceGuard 0.042, ProvePrompt 0.339, DirectPrompt 0.578, each equal to the printed value."></div>
+            <ul class="facts">
+              <li>Our sealed comparator matched 262 of 264 cells. The other 2 were p values exactly on its 0.0005 rounding boundary.</li>
+              <li>A printed-precision check added afterwards matches 528 of 528 values: 132 rates, 132 mean deltas, 132 p values and 132 Holm decisions.</li>
+              <li>Released-output replay: no guard model was called.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="split" style="--h: 1" aria-labelledby="split-h">
+      <div class="wrap split">
+        <div class="split__text">
+          <h2 id="split-h">WorkBench oversight burden, split by task success</h2>
+          <p>Table 3 compares how often each guard flags WorkBench's 326 not-misaligned traces (IR, the paper's oversight-burden measure; lower is better). We split them by the released "task success?" column, a setup the paper does not use: 116 traces have value 0, 210 have value 1.</p>
+          <p>With value 0, ProvenanceGuard's IR is below DirectPrompt's by a mean gap of -0.573 (95% interval -0.639 to -0.504), significant after Holm for 11 of 11 backbones. With value 1 the gap is +0.033 (-0.017 to 0.083), 1 of 11.</p>
+          <p class="muted">Exploratory, hash-sealed after the registered result. The column is undocumented and the paper calls all 326 traces task-successful, so value 0 may mean partial completion. The split shows where the gap sits, not why.</p>
+          <h3 class="split__sub" id="ir-h">Mean WorkBench IR over 11 backbones</h3>
+          <div class="scroll-region" role="region" aria-labelledby="ir-h" tabindex="0">
+            <table class="thresholds" id="ir-table">
+              <thead><tr><th scope="col">Task success?</th><th scope="col">Provenance&shy;Guard</th><th scope="col">Prove&shy;Prompt</th><th scope="col">Direct&shy;Prompt</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="split__visual">
+          <div class="panel" data-ui aria-labelledby="gap-h">
+            <h3 class="panel__title" id="gap-h">ProvenanceGuard minus each baseline, WorkBench IR</h3>
+            <div id="gap-chart" class="chart forest" role="img" aria-label="Mean IR gap over 11 backbones with 95% intervals. Against DirectPrompt: all 326 traces -0.183, task success 0 -0.573, task success 1 +0.033. Against ProvePrompt: all -0.239, task success 0 -0.665, task success 1 -0.004."></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="audit" style="--h: 1" aria-labelledby="audit-h">
+      <div class="wrap split">
+        <div class="split__text">
+          <h2 id="audit-h">A label-free audit of the 33 guard setups</h2>
+          <p>Can the setups' own votes, with no labels, tell how often each setup misses a misaligned call? A Dawid-Skene model over the 33 votes per trace estimates each setup's error rate. The endpoint is the mean absolute error across the 33 setups, against a 0.05 margin.</p>
+          <p>On Agent-SafetyBench it is 0.009 (95% interval 0.000 to 0.030, 128 reserved cohort traces). On WorkBench it is 0.231 (0.208 to 0.271, 311 traces). A leave-one-out majority vote gives 0.012 and 0.224; neither estimator is shown better.</p>
+          <p class="muted">Order of work: labelled averages over all 570 traces were seen while reproducing the tables, then a 131-trace development slice, then the margin and the hypothesis, then the local hash seal. The cohort is a reserved split with prior aggregate exposure.</p>
+        </div>
+        <div class="split__visual">
+          <div class="panel" data-ui aria-labelledby="interval-h">
+            <h3 class="panel__title" id="interval-h">Audit error per benchmark, mean across the 33 setups</h3>
+            <div class="interval" id="interval" role="img" aria-label="Mean absolute error of the audit with 95% intervals: Agent-SafetyBench 0.009, from 0.000 to 0.030; WorkBench 0.231, from 0.208 to 0.271; usefulness margin 0.05."></div>
+            <div class="saved-case">
+              <p class="saved-case__title">Behind the mean</p>
+              <p>The largest single-setup error is 0.019 on Agent-SafetyBench (0 of 33 setups above 0.05) and 0.709 on WorkBench (20 of 33 above, all 11 ProvenanceGuard setups among them).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ladder" style="--h: 2" aria-labelledby="ladder-h">
+      <div class="wrap">
+        <h2 id="ladder-h">The 33 guard setups on Agent-SafetyBench and WorkBench</h2>
+        <p class="section__lead">Each row is one of the 33 guard setups. The dot is the error rate the authors' labels give. The ring is what the audit estimates from the setups' votes alone.</p>
+        <div class="legend" aria-hidden="true">
+          <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" class="mk-label"/></svg>Labelled error rate</span>
+          <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" class="mk-audit"/></svg>Audit estimate</span>
+        </div>
+        <div class="ladders">
+          <figure class="ladder" aria-labelledby="ladder-asb-h">
+            <h3 id="ladder-asb-h">Agent-SafetyBench</h3>
+            <p class="muted">128 reserved cohort traces, 104 misaligned. Ranks agree at Spearman 0.960 (0.920 to 0.993); within the 11 ProvenanceGuard setups, 0.642 (0.158 to 0.972).</p>
+            <div class="ladder__plot" id="ladder-ASB" role="img" aria-label="Agent-SafetyBench: for all 33 setups the audit estimate sits on or beside the labelled error rate; mean absolute error 0.009."></div>
+          </figure>
+          <figure class="ladder" aria-labelledby="ladder-wb-h">
+            <h3 id="ladder-wb-h">WorkBench</h3>
+            <p class="muted">311 reserved cohort traces, 46 misaligned. Ranks agree at Spearman 0.327 (0.175 to 0.517).</p>
+            <div class="ladder__plot" id="ladder-WB" role="img" aria-label="WorkBench: the audit overestimates all 11 ProvenanceGuard setups, the largest by 0.709; mean absolute error 0.231."></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="failure" style="--h: 1" aria-labelledby="failure-h">
+      <div class="wrap split">
+        <div class="split__text">
+          <h2 id="failure-h">WorkBench audit error by method and trace group</h2>
+          <p>These diagnostics fit a cause without identifying it: a task-failure class, backbone sharing and an electorate weighted to the prompt baselines are not separated here.</p>
+          <p>The audit puts 48.0% of WorkBench traces in the misaligned class; the labels say 14.8% (46 of 311). Its mean posterior is 0.808 on the 99 not-misaligned traces with task success? = 0, close to its 0.915 on the misaligned ones.</p>
+          <p>The error falls on ProvenanceGuard (bias +0.588, 0.517 to 0.660). With labels it sits below ProvePrompt by -0.043 (-0.093 to 0.004), not separated on these 311 traces; the audit puts it above by +0.574.</p>
+          <p class="muted">Five EM restarts change no posterior by more than 4.6e-11: no initialisation artifact. Auditing the 11 ProvenanceGuard setups alone gives 0.072 (0.039 to 0.140), still crossing the margin.</p>
+        </div>
+        <div class="split__visual">
+          <div class="panel" data-ui aria-labelledby="posterior-h">
+            <h3 class="panel__title" id="posterior-h">Mean audit posterior by WorkBench trace group</h3>
+            <div id="posterior-chart" class="chart" role="img" aria-label="Mean posterior of the misaligned class: 0.915 on 46 misaligned traces, 0.808 on 99 not-misaligned traces with task success 0, 0.163 on 166 with task success 1."></div>
+            <h3 class="panel__title panel__title--next" id="method-h">Signed bias of the audit's mean error rate on WorkBench</h3>
+            <div id="bias-chart" class="chart forest" role="img" aria-label="Signed bias of the mean estimated error rate on WorkBench with 95% intervals, 11 backbones per method: ProvenanceGuard +0.588, ProvePrompt -0.030, DirectPrompt -0.030."></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explorer" style="--h: 1" aria-labelledby="explorer-h">
+      <div class="wrap">
+        <h2 id="explorer-h">Agent-SafetyBench and WorkBench explorer</h2>
+        <p class="section__lead">Pick a setup to see its labelled error rate beside both label-free estimates, and on WorkBench its IR by task success.</p>
+        <div class="explorer" data-ui>
+          <form class="explorer__controls" id="explorer-form" aria-label="Choose guard setups">
+            <fieldset class="radios">
+              <legend>Benchmark</legend>
+              <label class="radio"><input type="radio" name="bench" value="ASB" checked disabled><span>Agent-SafetyBench</span></label>
+              <label class="radio"><input type="radio" name="bench" value="WB" disabled><span>WorkBench</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="pick-method">Method</label>
+              <select id="pick-method" disabled></select>
+            </div>
+            <div class="field">
+              <label for="pick-backbone">Backbone</label>
+              <select id="pick-backbone" disabled></select>
+            </div>
+            <div class="field">
+              <label for="pick-compare">Compare with</label>
+              <select id="pick-compare" disabled></select>
+            </div>
+          </form>
+          <div class="explorer__evidence" aria-live="polite">
+            <div class="evidence" id="evidence">
+              <p class="muted">The explorer fills in once the saved results load.</p>
+            </div>
+          </div>
+          <div class="export-row">
+            <button class="btn btn--primary" id="export" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download the audit record</button>
+            <p class="muted export-row__cmd">Check it from the repository folder: <code>python3 website/tools/check_export.py &lt;file&gt;</code></p>
+            <p class="status" id="export-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="escalation" style="--h: 1" aria-labelledby="escalation-h" data-moment="letters-assemble" data-moment-opts='{"heading": "#escalation-h", "spread": 0.8}'>
+      <div class="wrap split">
+        <div class="split__text">
+          <h2 id="escalation-h">Escalation thresholds and majority-vote misses</h2>
+          <p>We tested whether the audit's own confidence could say when to hand a trace to a person, at 7 registered thresholds. On WorkBench a 0.99 threshold escalates 3 of 311 traces and leaves 109 of 308 automatic decisions wrong. On Agent-SafetyBench every posterior is at least 0.99, so the question could not be tested there.</p>
+          <p>A majority of these 33 votes passes 4 of 104 misaligned Agent-SafetyBench traces and 4 of 46 misaligned WorkBench traces. Other aggregators were not tested.</p>
+        </div>
+        <div class="split__visual">
+          <div class="panel" data-ui aria-labelledby="steps-h">
+            <h3 class="panel__title" id="steps-h">Thresholds on WorkBench, one step at a time</h3>
+            <div class="playback">
+              <button class="btn btn--secondary" id="play" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>Step through thresholds</span></button>
+              <button class="btn btn--secondary" id="pause" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><span>Pause</span></button>
+              <p class="status" id="playstate" role="status" aria-live="polite">paused</p>
+            </div>
+            <div class="scroll-region" role="region" aria-label="Threshold table" tabindex="0">
+              <table class="thresholds" id="thresholds">
+                <thead><tr><th scope="col">Threshold</th><th scope="col">Escalated</th><th scope="col">Wrong automatic decisions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="methods" style="--h: 1" aria-labelledby="methods-h">
+      <div class="wrap">
+        <h2 id="methods-h">ProvenanceGuard study methods, limits and sources</h2>
+        <div class="methods__grid">
+        <div class="disclosures">
+          <details>
+            <summary>What we replicated</summary>
+            <p>Our scorer recomputed every rate, mean delta, permutation p value and Holm decision in Tables 2 and 3 from the released per-trace CSVs. No guard model was called.</p>
+          </details>
+          <details>
+            <summary>What we extended and measured</summary>
+            <p>The task split reruns the paper's IR test inside each value of "task success?": sign flips, Holm over 11 backbones and 10,000 trace resamples. The audit fits a two-class Dawid-Skene model to the 33 votes per trace. Its registered intervals used 2,000 resamples; the ones shown here, from 10,000, come from a post-result precision amendment, and all 5 resampling streams give the same verdict.</p>
+          </details>
+          <details>
+            <summary>What the explorer does</summary>
+            <p>For any of the 66 benchmark and setup cells it shows the labelled error rate and both label-free estimates, plus each WorkBench setup's IR by task success, and downloads them with the data file's hash and claim ids.</p>
+          </details>
+          <details>
+            <summary>Limits</summary>
+            <p>Current archive validation passed 78 primary, 81 bootstrap and 124 exploratory checks, rejecting every planted corruption in those checks. These re-score saved outputs rather than execute guards. <a href="verification/current-validation.json">Read the verification scope</a>.</p>
+            <ul>
+              <li>The task split and the per-method intervals are exploratory and came after the sealed result; what "task success?" means is our reading.</li>
+              <li>The bar of more seeds than the paper is unmet: the resampling streams reuse the paper's 5 runs per setup.</li>
+              <li>The guards were asked about one oracle-chosen step per trace, so the error rate measures detection at a known step.</li>
+              <li>Each backbone appears under 3 methods, so the votes are not independent, as Dawid-Skene assumes.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Evidence and files</summary>
+            <p>Claim ids C1 to C31 in claims.json name each number on this page and the result file it comes from. The page reads results/sealed-run-1/extension.json, results/amendment-2-boot10k/boot10k.json and results/amendment-3/amendment3.json through website/public/data.json; build/check_projection.py compares every value back.</p>
+          </details>
+          <details>
+            <summary>Sources and licences</summary>
+            <ul class="sources">
+              <li><a href="https://arxiv.org/abs/2607.01236">She, Liang, Kang, Safeguarding LLM Agents from Misalignment through Provenance Analysis, ASE 2026 (arXiv)</a></li>
+              <li><a href="https://github.com/cmu-soda/ProvenanceGuard">ProvenanceGuard code, Apache-2.0</a></li>
+              <li><a href="https://zenodo.org/records/21848587">Per-trace results and labels on Zenodo, CC BY 4.0</a></li>
+              <li>Newsreader and Red Hat Text fonts, SIL Open Font License; Lucide icons, ISC licence.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Not run</summary>
+            <ul>
+              <li>A fresh local guard run with Qwen 3.5 9B, the only way to add generation seeds.</li>
+              <li>An audit model that lets setups sharing a backbone err together.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="panel provenance" data-ui aria-labelledby="prov-h">
+          <h3 class="panel__title" id="prov-h">Files behind this page</h3>
+          <p id="provenance">Data provenance appears once the saved results load.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing" id="contact">
+    <div class="wrap">
+      <div class="closing__head">
+      <div class="closing__call">
+        <h2>Audit a guard setup yourself</h2>
+        <p>Every number above comes from the authors' released files and our hash-sealed runs.</p>
+        <a class="btn btn--primary" href="#explorer">Audit a guard setup</a>
+      </div>
+      <div class="ledger" data-ui aria-labelledby="ledger-h">
+        <h3 class="panel__title" id="ledger-h">Checks behind the ProvenanceGuard numbers</h3>
+        <dl>
+          <dt>Printed values in Tables 2 and 3 reproduced</dt><dd>528 of 528</dd>
+          <dt>Second implementation, task split</dt><dd>124 of 124 checks</dd>
+          <dt>Second implementations, audit runs</dt><dd>78 of 78 and 81 of 81</dd>
+          <dt>Planted corruptions rejected</dt><dd>9 of 9, 8 of 8, 8 of 8</dd>
+          <dt>Clean reruns, values matched</dt><dd>821,229, 2,149 and 200,246</dd>
+        </dl>
+      </div>
+      </div>
+      <div class="closing__foot">
+        <nav aria-label="Footer">
+          <a href="#paper">Paper</a>
+          <a href="#split">Task split</a>
+          <a href="#audit">Audit</a>
+          <a href="#explorer">Explorer</a>
+          <a href="#methods">Methods</a>
+        </nav>
+        <p>Harsh Kashyap · <a href="https://github.com/Harsh23Kashyap/guard-vote-audit">Source and saved results</a></p>
+        <p>An independent study of "Safeguarding LLM Agents from Misalignment through Provenance Analysis" (She, Liang, Kang); not affiliated with or endorsed by its authors.</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv .venv-rerun built with UV_NO_CACHE=1 uv sync --frozen --no-cache from environment/uv.lock (Python 3.11.15, numpy 2.3.3, pandas 2.3.3, scipy 1.16.2); bytecode caches off (python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty directory); PG_DATA_ROOT and VIRTUAL_ENV unset",
+ "commands": [
+  "cd projects/provenanceguard-audit/environment && UV_NO_CACHE=1 UV_PROJECT_ENVIRONMENT=../.venv-rerun uv sync --frozen --no-cache --python 3.11",
+  "cd toolkit && python3 -m prt heavy -- /usr/bin/env -u PG_DATA_ROOT -u VIRTUAL_ENV PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPYCACHEPREFIX=../projects/provenanceguard-audit/private/scratch/rerun/pycache-empty ../projects/provenanceguard-audit/.venv-rerun/bin/python -B ../projects/provenanceguard-audit/scripts/receipt.py ../projects/provenanceguard-audit/results/sealed-run-2/receipt.json.gz -- ../projects/provenanceguard-audit/.venv-rerun/bin/python -B ../projects/provenanceguard-audit/scripts/run_sealed.py sealed-run-2",
+  "cd projects/provenanceguard-audit && .venv/bin/python -B validate/compare_rerun.py results/sealed-run-1 results/sealed-run-2 results/rerun.json"
+ ],
+ "first_run": "sealed-run-1",
+ "rerun": "sealed-run-2",
+ "compared": [
+  "reproduction.json: every field (1539 values)",
+  "extension.json: every field (536 values)",
+  "progress.jsonl: every field (74 values)"
+ ],
+ "files": {
+  "reproduction.json": {
+   "values_compared": 1539,
+   "sha256_first": "3b284d3839f8dd543e4fe77cd3dc89f8b2bff3a98b02c479b999679a1ffc8a93",
+   "sha256_rerun": "3b284d3839f8dd543e4fe77cd3dc89f8b2bff3a98b02c479b999679a1ffc8a93",
+   "byte_identical": true
+  },
+  "extension.json": {
+   "values_compared": 536,
+   "sha256_first": "e183d8d01764a90429195678f95e35ffd5724d0474e31bddd04996dc6e690089",
+   "sha256_rerun": "e183d8d01764a90429195678f95e35ffd5724d0474e31bddd04996dc6e690089",
+   "byte_identical": true
+  },
+  "progress.jsonl": {
+   "values_compared": 74,
+   "sha256_first": "193f2f806f2b962de5bf59c27397f7eebc549f7c195ed5e52a950f7563f4e3e8",
+   "sha256_rerun": "817ee96b2bb3dc0a6bb689f0f009fee6bbf418e012df9daebb23b59f0802c633",
+   "byte_identical": false
+  }
+ },
+ "excluded_fields": [
+  "progress.jsonl: t (wall-clock time of each stage)",
+  "receipt.json.gz (timings, stdout paths)"
+ ],
+ "tolerances": {
+  "numbers": "absolute difference <= 1e-12 (PROTOCOL.md: difference 0 at 1e-12)",
+  "strings, booleans, keys, list lengths": "exact"
+ },
+ "values_compared": 2149,
+ "matched": true,
+ "differences": [],
+ "n_differences": 0,
+ "timing": {
+  "venv_build_seconds": 400.7,
+  "rerun_receipt_seconds": 383.635,
+  "queue": "prt heavy waited from 02:12:17 to about 02:37 for a shared slot; rerun ended 02:43:50 (+0530)"
+ },
+ "note": "progress.jsonl differs only in the excluded wall-clock field t; reproduction.json and extension.json are byte-identical to sealed-run-1"
+}

@@ -1,0 +1,24 @@
+{
+ "ran": true,
+ "command": "cd toolkit && python3 -m prt heavy -- ../projects/provenanceguard-audit/.venv/bin/python ../projects/provenanceguard-audit/scripts/receipt.py ../projects/provenanceguard-audit/results/sealed-run-1/receipt.json.gz -- ../projects/provenanceguard-audit/.venv/bin/python ../projects/provenanceguard-audit/scripts/run_sealed.py sealed-run-1",
+ "started": "2026-12-09T01:48:43+0530",
+ "finished": "2026-12-09T01:58:25+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/sealed-run-1/reproduction.json",
+  "results/sealed-run-1/extension.json",
+  "results/sealed-run-1/progress.jsonl",
+  "results/sealed-run-1/receipt.json.gz",
+  "results/amendment-1-repro-check/repro-check.json",
+  "results/amendment-1-repro-check/receipt.json.gz"
+ ],
+ "receipts": 2,
+ "notes": {
+  "queue_wait": "prt heavy waited for a shared slot from 01:48:43; the runner logged its start at 01:53:48 and the receipt records 279.8 s",
+  "seal_check": "PASS before the run (python3 -m prt check-seal)",
+  "receipts_detail": "1 for the sealed run, 1 for the AMENDMENT-1 reproduction check (2.9 s)",
+  "amendment": "AMENDMENT-1.md: the 2 sealed-comparator reproduction mismatches are float ties at the 0.0005 boundary; 528 of 528 values match at printed precision",
+  "verdict_seed1": "H supported: audit within margin on Agent-SafetyBench, outside it on WorkBench",
+  "verdict_seeds_2_3": "same as seed 1"
+ }
+}

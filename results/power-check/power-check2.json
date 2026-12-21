@@ -1,0 +1,41 @@
+{
+ "B": 400,
+ "seed": 12,
+ "bench": {
+  "ASB": {
+   "n_dev": 54,
+   "n_cohort": 128,
+   "mae_ds": 0.02095932371493621,
+   "mae_mv": 0.01822288415904668,
+   "mae_ds_ci95": [
+    4.470293849943527e-13,
+    0.07782988373092593
+   ],
+   "projected_cohort_halfwidth": 0.025275996181568963,
+   "prevalence_true": 0.8148148148148148,
+   "prevalence_ds": 0.7777792762731259,
+   "auc_posterior_vs_label": 0.9977272727272727
+  },
+  "WB": {
+   "n_dev": 77,
+   "n_cohort": 311,
+   "mae_ds": 0.15917442610659283,
+   "mae_mv": 0.16713433480100146,
+   "mae_ds_ci95": [
+    0.12045672308651358,
+    0.2356935048274275
+   ],
+   "projected_cohort_halfwidth": 0.028669907614752643,
+   "prevalence_true": 0.2077922077922078,
+   "prevalence_ds": 0.5059798358766338,
+   "auc_posterior_vs_label": 0.8350409836065574,
+   "auc_posterior_vs_label_or_task_failed": 0.893250688705234,
+   "task_failed_not_misaligned": 17,
+   "mean_posterior": {
+    "misaligned": 0.9981143071906615,
+    "task_failed_not_misaligned": 0.7647058823522396,
+    "task_success_not_misaligned": 0.22705951016997747
+   }
+  }
+ }
+}

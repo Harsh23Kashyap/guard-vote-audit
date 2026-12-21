@@ -1,0 +1,196 @@
+{
+ "pairs": [
+  {
+   "name": "light body text on paper",
+   "fg": "#1B1F24",
+   "bg": "#F2F3EF",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on paper",
+   "fg": "#555C63",
+   "bg": "#F2F3EF",
+   "kind": "text"
+  },
+  {
+   "name": "light link text on paper",
+   "fg": "#1A2133",
+   "bg": "#F2F3EF",
+   "kind": "text"
+  },
+  {
+   "name": "light audit estimate mark on paper",
+   "fg": "#8A5E10",
+   "bg": "#F2F3EF",
+   "kind": "ui"
+  },
+  {
+   "name": "light audit estimate label on paper",
+   "fg": "#8A5E10",
+   "bg": "#F2F3EF",
+   "kind": "text"
+  },
+  {
+   "name": "light focus ring on paper",
+   "fg": "#1A2133",
+   "bg": "#F2F3EF",
+   "kind": "ui"
+  },
+  {
+   "name": "light control border on paper",
+   "fg": "#7A8087",
+   "bg": "#F2F3EF",
+   "kind": "ui"
+  },
+  {
+   "name": "light body text on sheet",
+   "fg": "#1B1F24",
+   "bg": "#E6E8E2",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on sheet",
+   "fg": "#555C63",
+   "bg": "#E6E8E2",
+   "kind": "text"
+  },
+  {
+   "name": "light link text on sheet",
+   "fg": "#1A2133",
+   "bg": "#E6E8E2",
+   "kind": "text"
+  },
+  {
+   "name": "light audit estimate mark on sheet",
+   "fg": "#8A5E10",
+   "bg": "#E6E8E2",
+   "kind": "ui"
+  },
+  {
+   "name": "light audit estimate label on sheet",
+   "fg": "#8A5E10",
+   "bg": "#E6E8E2",
+   "kind": "text"
+  },
+  {
+   "name": "light focus ring on sheet",
+   "fg": "#1A2133",
+   "bg": "#E6E8E2",
+   "kind": "ui"
+  },
+  {
+   "name": "light control border on sheet",
+   "fg": "#7A8087",
+   "bg": "#E6E8E2",
+   "kind": "ui"
+  },
+  {
+   "name": "light primary button label",
+   "fg": "#F2F3EF",
+   "bg": "#1A2133",
+   "kind": "text"
+  },
+  {
+   "name": "light primary button on page",
+   "fg": "#1A2133",
+   "bg": "#F2F3EF",
+   "kind": "ui"
+  },
+  {
+   "name": "dark body text on paper",
+   "fg": "#EEF0EC",
+   "bg": "#12161B",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on paper",
+   "fg": "#A1A8AF",
+   "bg": "#12161B",
+   "kind": "text"
+  },
+  {
+   "name": "dark link text on paper",
+   "fg": "#A3B3D6",
+   "bg": "#12161B",
+   "kind": "text"
+  },
+  {
+   "name": "dark audit estimate mark on paper",
+   "fg": "#D9B26A",
+   "bg": "#12161B",
+   "kind": "ui"
+  },
+  {
+   "name": "dark audit estimate label on paper",
+   "fg": "#D9B26A",
+   "bg": "#12161B",
+   "kind": "text"
+  },
+  {
+   "name": "dark focus ring on paper",
+   "fg": "#A3B3D6",
+   "bg": "#12161B",
+   "kind": "ui"
+  },
+  {
+   "name": "dark control border on paper",
+   "fg": "#7D848B",
+   "bg": "#12161B",
+   "kind": "ui"
+  },
+  {
+   "name": "dark body text on sheet",
+   "fg": "#EEF0EC",
+   "bg": "#1C2127",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on sheet",
+   "fg": "#A1A8AF",
+   "bg": "#1C2127",
+   "kind": "text"
+  },
+  {
+   "name": "dark link text on sheet",
+   "fg": "#A3B3D6",
+   "bg": "#1C2127",
+   "kind": "text"
+  },
+  {
+   "name": "dark audit estimate mark on sheet",
+   "fg": "#D9B26A",
+   "bg": "#1C2127",
+   "kind": "ui"
+  },
+  {
+   "name": "dark audit estimate label on sheet",
+   "fg": "#D9B26A",
+   "bg": "#1C2127",
+   "kind": "text"
+  },
+  {
+   "name": "dark focus ring on sheet",
+   "fg": "#A3B3D6",
+   "bg": "#1C2127",
+   "kind": "ui"
+  },
+  {
+   "name": "dark control border on sheet",
+   "fg": "#7D848B",
+   "bg": "#1C2127",
+   "kind": "ui"
+  },
+  {
+   "name": "dark primary button label",
+   "fg": "#12161B",
+   "bg": "#A3B3D6",
+   "kind": "text"
+  },
+  {
+   "name": "dark primary button on page",
+   "fg": "#A3B3D6",
+   "bg": "#12161B",
+   "kind": "ui"
+  }
+ ]
+}

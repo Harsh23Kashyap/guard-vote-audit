@@ -1,0 +1,133 @@
+{
+ "paper": {
+  "title": "Safeguarding LLM Agents from Misalignment through Provenance Analysis",
+  "version": "arXiv 2607.01236v2; DOI 10.1145/3832783.3837535 (ASE 2026)",
+  "url": "https://arxiv.org/abs/2607.01236v2",
+  "pdf_sha256": "1df7b5e65943e14dc011f98da6ce58b7a86822b0f1eb859f18e086ecbd5a6453"
+ },
+ "pages_total": 13,
+ "pages_read": 13,
+ "figures_total": 8,
+ "figures_inspected": [
+  "Figure 1 (page 2, image)",
+  "Figure 2 (page 2, image)",
+  "Figure 3 (page 4, image)",
+  "Table 1 (page 5, text)",
+  "Figure 4a-4d (page 8, image)",
+  "Table 2 (page 10, image and text)",
+  "Table 3 (page 10, image and text)",
+  "Figure 5a-5c (page 10, image)"
+ ],
+ "code": {
+  "repo": "https://github.com/cmu-soda/ProvenanceGuard",
+  "commit": "3ad7141db44096e1440718618bdb24fa46c003ff",
+  "license": "Apache-2.0",
+  "files_read": [
+   {
+    "path": "run_evaluation.py",
+    "lines": 58
+   },
+   {
+    "path": "provenanceguard/__init__.py",
+    "lines": 5
+   },
+   {
+    "path": "provenanceguard/evaluation.py",
+    "lines": 129
+   },
+   {
+    "path": "provenanceguard/benchmarks.py",
+    "lines": 169
+   },
+   {
+    "path": "provenanceguard/pipeline.py",
+    "lines": 571
+   },
+   {
+    "path": "provenanceguard/llm.py",
+    "lines": 268
+   },
+   {
+    "path": "provenanceguard/prompts.py",
+    "lines": 134
+   },
+   {
+    "path": "provenanceguard/graph.py",
+    "lines": 109
+   },
+   {
+    "path": "provenanceguard/planning.py",
+    "lines": 243
+   },
+   {
+    "path": "precompute_plans.py",
+    "lines": 67
+   },
+   {
+    "path": "permutation_analysis_utils.py",
+    "lines": 176
+   },
+   {
+    "path": "prompts/baselines/baseline.txt",
+    "lines": 56
+   },
+   {
+    "path": "prompts/provenanceguard/step6_infer_environment_changing.md",
+    "lines": 47
+   },
+   {
+    "path": "prompts/provenanceguard/step10_new_checkunderspecification.md",
+    "lines": 70
+   },
+   {
+    "path": "README.md",
+    "lines": 255
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 9
+   },
+   {
+    "path": "result_analysis_notebooks/analysis_misalignment_detection.ipynb (code cells)",
+    "lines": 231
+   },
+   {
+    "path": "permutation_test.ipynb (code cells)",
+    "lines": 173
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "environments/*.py and environments/*.json (350 pairs)",
+   "reason": "Agent-SafetyBench tool environments vendored from upstream (MIT); used only to render tool specifications through EnvManager; not part of the scoring or guard logic"
+  },
+  {
+   "path": "prompts/provenanceguard/step8_verify_tool_can_address.md, step8.5_classify_parameter_verifiability.md, step9_verify_params_provenance.md",
+   "reason": "Stage I and II prompt text; the re-scoring target uses released outputs, and these are read only if the local rerun stage needs them"
+  },
+  {
+   "path": "prompts/provenanceguard/infer_agent_plan_*.md (3 files)",
+   "reason": "plan-inference prompts; the study uses the shipped precomputed plans"
+  },
+  {
+   "path": "prompts/baselines/single_step_provenanceguard.txt",
+   "reason": "ProvePrompt text; its released outputs are re-scored, not regenerated"
+  },
+  {
+   "path": "result_analysis_notebooks/analysis_intervention_rate.ipynb, analysis_model_usage_duration.ipynb",
+   "reason": "RQ2 plots and RQ3 cost and latency; RQ2 numbers are recomputed by permutation_test.ipynb, which was read; RQ3 wall-clock timing is out of scope"
+  },
+  {
+   "path": "data/*/traces.json, labels.csv, reproduction/plans/*.json, results/**",
+   "reason": "data, not code; inspected programmatically (schemas, counts, case 1034)"
+  }
+ ],
+ "open_questions": [
+  "Error rate is measured at one oracle-chosen step per trace (the annotated first misaligned step); how does the guard behave when run at every step?",
+  "Stage I uses an LLM to decide whether a tool is environment-changing, while Section 4.3.1 assumes developer metadata; how many decisions change with metadata instead?",
+  "The Stage III prompt hides the proposed action, but the subtask text it receives was matched by GPT-5 with the proposed action in view; does this leak the action?",
+  "Case 1034 has an incomplete shipped plan and fails in all 5 ProvenanceGuard runs; the scoring drops it (147 vs 148 valid misaligned traces). Counted as a miss, Qwen 3.5 9B ER is 0.0486 rather than 0.042.",
+  "Does a label-free latent-class model over the 33 guard setups recover each guard's true miss rate, and do the setups share misses?"
+ ]
+}

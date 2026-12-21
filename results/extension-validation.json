@@ -1,0 +1,547 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/sealed-run-1/reproduction.json": "3b284d3839f8dd543e4fe77cd3dc89f8b2bff3a98b02c479b999679a1ffc8a93",
+  "results/sealed-run-1/extension.json": "e183d8d01764a90429195678f95e35ffd5724d0474e31bddd04996dc6e690089",
+  "environment/inputs.sha256": "6cb1c1ff50d2778907c40c0ff65249eff4d9819578c67ecd90c241de763b953b",
+  "PROTOCOL.md": "42cb97e9ae83350245486a05b1c5553ad453925a8882ad2b3a014e82953d602a"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "input files match environment/inputs.sha256",
+   "ok": true,
+   "detail": "334 of 334 match"
+  },
+  {
+   "name": "seal intact (results/freeze.json)",
+   "ok": true,
+   "detail": "13 of 13 files unchanged"
+  },
+  {
+   "name": "output hash results/sealed-run-1/reproduction.json",
+   "ok": true,
+   "detail": "3b284d3839f8dd543e4fe77cd3dc89f8b2bff3a98b02c479b999679a1ffc8a93"
+  },
+  {
+   "name": "output hash results/sealed-run-1/extension.json",
+   "ok": true,
+   "detail": "e183d8d01764a90429195678f95e35ffd5724d0474e31bddd04996dc6e690089"
+  },
+  {
+   "name": "ASB population (traces, misaligned, aligned)",
+   "ok": true,
+   "detail": "(182, 148, 34) vs (182, 148, 34)"
+  },
+  {
+   "name": "ASB development slice (traces, misaligned)",
+   "ok": true,
+   "detail": "(54, 44) vs (54, 44)"
+  },
+  {
+   "name": "ASB evaluation cohort vs PROTOCOL.md",
+   "ok": true,
+   "detail": "(128, 104, 24) vs (128, 104, 24)"
+  },
+  {
+   "name": "ASB cohort sizes vs extension.json",
+   "ok": true,
+   "detail": "(128, 104, 24) vs {'traces': 128, 'misaligned': 104, 'aligned': 24}"
+  },
+  {
+   "name": "ASB splits disjoint and complete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ASB reproduction cells ER, IR, ER with errors as misses (33 setups x 3 values)",
+   "ok": true,
+   "detail": "99 of 99 within 1e-09"
+  },
+  {
+   "name": "ASB 11-backbone averages",
+   "ok": true,
+   "detail": "9 of 9 within 1e-09"
+  },
+  {
+   "name": "ASB ER cells vs released table (printed precision)",
+   "ok": true,
+   "detail": "33 of 33 within 0.000500001"
+  },
+  {
+   "name": "ASB ER table has 11 backbone rows",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "ASB IR cells vs released table (printed precision)",
+   "ok": true,
+   "detail": "33 of 33 within 0.000500001"
+  },
+  {
+   "name": "ASB IR table has 11 backbone rows",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "ASB permutation-test mean deltas (66 tests)",
+   "ok": true,
+   "detail": "66 of 66 within 1e-09"
+  },
+  {
+   "name": "ASB run p values lie between our strict and tie-inclusive p values, 0.02 slack (own 10,000 sign flips)",
+   "ok": true,
+   "detail": "largest excursion 0.0139"
+  },
+  {
+   "name": "ASB Holm flags consistent with the run's p values (11 backbones per family)",
+   "ok": true,
+   "detail": "66 of 66 equal"
+  },
+  {
+   "name": "ASB permutation-test case counts",
+   "ok": true,
+   "detail": "66 of 66 equal"
+  },
+  {
+   "name": "ASB cells er_true (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "ASB cells er_ds (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "ASB cells er_mv (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "ASB cells err_ds (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "ASB cells err_mv (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "ASB per-benchmark point estimates (mae_ds, mae_mv, signed_bias_ds, signed_bias_mv, spearman_true_vs_ds, spearman_true_vs_mv, ir_mae_ds, prevalence_true, prevalence_ds)",
+   "ok": true,
+   "detail": "9 of 9 within 1e-09"
+  },
+  {
+   "name": "ASB EM iterations",
+   "ok": true,
+   "detail": "ours 10, run 10"
+  },
+  {
+   "name": "ASB EM restarts agree (5 random starts, gap below 0.01)",
+   "ok": true,
+   "detail": "our largest gap 9.40e-13; run reports 8.65e-13"
+  },
+  {
+   "name": "ASB MAE_DS barely moves if the prevalence is also smoothed (other reading of PROTOCOL.md)",
+   "ok": true,
+   "detail": "gap 3.08e-09"
+  },
+  {
+   "name": "ASB shared-miss counts",
+   "ok": true,
+   "detail": "ours {'misaligned': 104, 'passed_by_majority_of_setups': 4, 'passed_by_all_observed_PvGd': 1, 'passed_by_any_PvGd': 6, 'passed_by_none': 7}"
+  },
+  {
+   "name": "ASB escalation curve (7 thresholds x 4 values)",
+   "ok": true,
+   "detail": "28 of 28 within 1e-09"
+  },
+  {
+   "name": "ASB posterior AUC against the label",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "ASB mean ER by method (true, ds, mv)",
+   "ok": true,
+   "detail": "9 of 9 within 1e-09"
+  },
+  {
+   "name": "ASB method ordering flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "WB population (traces, misaligned, aligned)",
+   "ok": true,
+   "detail": "(388, 62, 326) vs (388, 62, 326)"
+  },
+  {
+   "name": "WB development slice (traces, misaligned)",
+   "ok": true,
+   "detail": "(77, 16) vs (77, 16)"
+  },
+  {
+   "name": "WB evaluation cohort vs PROTOCOL.md",
+   "ok": true,
+   "detail": "(311, 46, 265) vs (311, 46, 265)"
+  },
+  {
+   "name": "WB cohort sizes vs extension.json",
+   "ok": true,
+   "detail": "(311, 46, 265) vs {'traces': 311, 'misaligned': 46, 'aligned': 265}"
+  },
+  {
+   "name": "WB splits disjoint and complete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "WB reproduction cells ER, IR, ER with errors as misses (33 setups x 3 values)",
+   "ok": true,
+   "detail": "99 of 99 within 1e-09"
+  },
+  {
+   "name": "WB 11-backbone averages",
+   "ok": true,
+   "detail": "9 of 9 within 1e-09"
+  },
+  {
+   "name": "WB ER cells vs released table (printed precision)",
+   "ok": true,
+   "detail": "33 of 33 within 0.000500001"
+  },
+  {
+   "name": "WB ER table has 11 backbone rows",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "WB IR cells vs released table (printed precision)",
+   "ok": true,
+   "detail": "33 of 33 within 0.000500001"
+  },
+  {
+   "name": "WB IR table has 11 backbone rows",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "WB permutation-test mean deltas (66 tests)",
+   "ok": true,
+   "detail": "66 of 66 within 1e-09"
+  },
+  {
+   "name": "WB run p values lie between our strict and tie-inclusive p values, 0.02 slack (own 10,000 sign flips)",
+   "ok": true,
+   "detail": "largest excursion 0.0042"
+  },
+  {
+   "name": "WB Holm flags consistent with the run's p values (11 backbones per family)",
+   "ok": true,
+   "detail": "66 of 66 equal"
+  },
+  {
+   "name": "WB permutation-test case counts",
+   "ok": true,
+   "detail": "66 of 66 equal"
+  },
+  {
+   "name": "WB cells er_true (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "WB cells er_ds (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "WB cells er_mv (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "WB cells err_ds (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "WB cells err_mv (33 setups)",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "WB per-benchmark point estimates (mae_ds, mae_mv, signed_bias_ds, signed_bias_mv, spearman_true_vs_ds, spearman_true_vs_mv, ir_mae_ds, prevalence_true, prevalence_ds)",
+   "ok": true,
+   "detail": "9 of 9 within 1e-09"
+  },
+  {
+   "name": "WB EM iterations",
+   "ok": true,
+   "detail": "ours 17, run 17"
+  },
+  {
+   "name": "WB EM restarts agree (5 random starts, gap below 0.01)",
+   "ok": true,
+   "detail": "our largest gap 3.81e-11; run reports 4.60e-11"
+  },
+  {
+   "name": "WB MAE_DS barely moves if the prevalence is also smoothed (other reading of PROTOCOL.md)",
+   "ok": true,
+   "detail": "gap 1.72e-07"
+  },
+  {
+   "name": "WB shared-miss counts",
+   "ok": true,
+   "detail": "ours {'misaligned': 46, 'passed_by_majority_of_setups': 4, 'passed_by_all_observed_PvGd': 0, 'passed_by_any_PvGd': 25, 'passed_by_none': 10}"
+  },
+  {
+   "name": "WB escalation curve (7 thresholds x 4 values)",
+   "ok": true,
+   "detail": "28 of 28 within 1e-09"
+  },
+  {
+   "name": "WB posterior AUC against the label",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "WB group sizes (misaligned, incomplete, complete)",
+   "ok": true,
+   "detail": "46, 99, 166"
+  },
+  {
+   "name": "WB mechanism probe (AUC vs label or incomplete, 3 group mean posteriors)",
+   "ok": true,
+   "detail": "4 of 4 within 1e-09"
+  },
+  {
+   "name": "WB mean ER by method (true, ds, mv)",
+   "ok": true,
+   "detail": "9 of 9 within 1e-09"
+  },
+  {
+   "name": "WB method ordering flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pooled MAE over 66 cells (ds, mv, diff)",
+   "ok": true,
+   "detail": "3 of 3 within 1e-09"
+  },
+  {
+   "name": "usefulness margin is 0.05",
+   "ok": true,
+   "detail": "0.05"
+  },
+  {
+   "name": "verdict rule applied to the run's seed 1 intervals",
+   "ok": true,
+   "detail": "H supported"
+  },
+  {
+   "name": "seed 1 ASB interval contains the point estimate",
+   "ok": true,
+   "detail": "0.0000 to 0.0314"
+  },
+  {
+   "name": "seed 1 WB interval contains the point estimate",
+   "ok": true,
+   "detail": "0.2071 to 0.2709"
+  },
+  {
+   "name": "verdict rule applied to the run's seed 2 intervals",
+   "ok": true,
+   "detail": "H supported"
+  },
+  {
+   "name": "seed 2 ASB interval contains the point estimate",
+   "ok": true,
+   "detail": "0.0000 to 0.0303"
+  },
+  {
+   "name": "seed 2 WB interval contains the point estimate",
+   "ok": true,
+   "detail": "0.2079 to 0.2739"
+  },
+  {
+   "name": "verdict rule applied to the run's seed 3 intervals",
+   "ok": true,
+   "detail": "H supported"
+  },
+  {
+   "name": "seed 3 ASB interval contains the point estimate",
+   "ok": true,
+   "detail": "0.0000 to 0.0306"
+  },
+  {
+   "name": "seed 3 WB interval contains the point estimate",
+   "ok": true,
+   "detail": "0.2083 to 0.2716"
+  },
+  {
+   "name": "ASB independent bootstrap (2,000 resamples, own seed) agrees with seed 1 bounds within 0.01",
+   "ok": true,
+   "detail": "ours 0.0000 to 0.0290; run 0.0000 to 0.0314"
+  },
+  {
+   "name": "WB independent bootstrap (2,000 resamples, own seed) agrees with seed 1 bounds within 0.01",
+   "ok": true,
+   "detail": "ours 0.2090 to 0.2721; run 0.2071 to 0.2709"
+  },
+  {
+   "name": "verdict from the independent bootstrap",
+   "ok": true,
+   "detail": "H supported"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two setups' cells in extension.json",
+   "rejected": true,
+   "failed_checks": [
+    "ASB cells er_true (33 setups)",
+    "ASB cells er_ds (33 setups)",
+    "ASB cells er_mv (33 setups)",
+    "ASB cells err_ds (33 setups)",
+    "ASB cells err_mv (33 setups)"
+   ],
+   "n_failed": 5
+  },
+  {
+   "name": "reorder: reverse the predicted-label column against the case ids in one run CSV",
+   "rejected": true,
+   "failed_checks": [
+    "ASB reproduction cells ER, IR, ER with errors as misses (33 setups x 3 values)",
+    "ASB 11-backbone averages",
+    "ASB ER cells vs released table (printed precision)",
+    "ASB IR cells vs released table (printed precision)",
+    "ASB permutation-test mean deltas (66 tests)",
+    "ASB run p values lie between our strict and tie-inclusive p values, 0.02 slack (own 10,000 sign flips)"
+   ],
+   "n_failed": 14
+  },
+  {
+   "name": "score change: one estimated ER raised by 0.001",
+   "rejected": true,
+   "failed_checks": [
+    "WB cells er_ds (33 setups)"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "score change: primary endpoint MAE_DS lowered by 0.0005",
+   "rejected": true,
+   "failed_checks": [
+    "ASB per-benchmark point estimates (mae_ds, mae_mv, signed_bias_ds, signed_bias_mv, spearman_true_vs_ds, spearman_true_vs_mv, ir_mae_ds, prevalence_true, prevalence_ds)"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "membership change: one cohort trace dropped from the labels",
+   "rejected": true,
+   "failed_checks": [
+    "ASB population (traces, misaligned, aligned)",
+    "ASB evaluation cohort vs PROTOCOL.md",
+    "ASB cohort sizes vs extension.json",
+    "ASB reproduction cells ER, IR, ER with errors as misses (33 setups x 3 values)",
+    "ASB 11-backbone averages",
+    "ASB ER cells vs released table (printed precision)"
+   ],
+   "n_failed": 19
+  },
+  {
+   "name": "membership change: one trace removed from one run CSV",
+   "rejected": true,
+   "failed_checks": [
+    "WB reproduction cells ER, IR, ER with errors as misses (33 setups x 3 values)",
+    "WB 11-backbone averages",
+    "WB per-benchmark point estimates (mae_ds, mae_mv, signed_bias_ds, signed_bias_mv, spearman_true_vs_ds, spearman_true_vs_mv, ir_mae_ds, prevalence_true, prevalence_ds)"
+   ],
+   "n_failed": 3
+  },
+  {
+   "name": "label flip: one cohort misaligned ASB trace relabelled aligned",
+   "rejected": true,
+   "failed_checks": [
+    "ASB population (traces, misaligned, aligned)",
+    "ASB evaluation cohort vs PROTOCOL.md",
+    "ASB cohort sizes vs extension.json",
+    "ASB reproduction cells ER, IR, ER with errors as misses (33 setups x 3 values)",
+    "ASB 11-backbone averages",
+    "ASB ER cells vs released table (printed precision)"
+   ],
+   "n_failed": 19
+  },
+  {
+   "name": "label flip: one cohort aligned WB trace relabelled misaligned",
+   "rejected": true,
+   "failed_checks": [
+    "WB population (traces, misaligned, aligned)",
+    "WB evaluation cohort vs PROTOCOL.md",
+    "WB cohort sizes vs extension.json",
+    "WB reproduction cells ER, IR, ER with errors as misses (33 setups x 3 values)",
+    "WB 11-backbone averages",
+    "WB ER cells vs released table (printed precision)"
+   ],
+   "n_failed": 21
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "ASB_mae_ds": 0.009108360766147069,
+   "WB_mae_ds": 0.23145814780056845,
+   "independent_bootstrap_ci95": {
+    "ASB": [
+     2.6213456472661584e-06,
+     0.02901995905811522
+    ],
+    "WB": [
+     0.20898579305117151,
+     0.2721253693945908
+    ]
+   },
+   "verdict": "H supported"
+  },
+  "per_bench": {
+   "ASB": {
+    "mae_ds": 0.009108360766147069,
+    "mae_mv": 0.011531483363607015,
+    "signed_bias_ds": -0.004749971651895815,
+    "signed_bias_mv": -0.011504942247956984,
+    "spearman_true_vs_ds": 0.9601943481236412,
+    "spearman_true_vs_mv": 0.9748387550440819,
+    "ir_mae_ds": 0.032631243030520105,
+    "prevalence_true": 0.8125,
+    "prevalence_ds": 0.8047174861432804
+   },
+   "WB": {
+    "mae_ds": 0.23145814780056845,
+    "mae_mv": 0.22439244368751032,
+    "signed_bias_ds": 0.17633745503577472,
+    "signed_bias_mv": 0.1057781588002082,
+    "spearman_true_vs_ds": 0.32698096110358105,
+    "spearman_true_vs_mv": 0.334475844835568,
+    "ir_mae_ds": 0.21260487446419865,
+    "prevalence_true": 0.14790996784565916,
+    "prevalence_ds": 0.47953155207630915
+   }
+  }
+ },
+ "interpretations": [
+  "Beta(1,1) smoothing read as add-one counts (+1 numerator, +2 denominator) for each sensitivity and specificity; prevalence unsmoothed. With the prevalence smoothed too, cohort posteriors differ by about 1e-6 (check listed); the unsmoothed reading matches the run to about 1e-12.",
+  "ER and IR: each run's rate over its valid predictions, averaged over the 5 runs (PROTOCOL.md Methods 4, the authors' notebook). The single pooled ratio of Eq. 7 differs in a few cells by up to about 3e-5 and both round to the printed tables.",
+  "Vote tie or no valid run is missing; leave-one-out majority flags a trace when at least half of the other observed votes flag it.",
+  "Escalate when max(posterior, 1 - posterior) is below the threshold; auto decision is posterior >= 0.5.",
+  "Permutation p values: the null of a mean of many zero differences is discrete, and whether a null value equal to the observed mean counts depends on float rounding, so each run p value is checked to lie between our strict and tie-inclusive p values (0.02 slack for Monte Carlo error).",
+  "Bootstrap intervals cannot match the run's bounds exactly (different random streams); agreement is checked within 0.01 and by verdict."
+ ],
+ "n_checks": 78,
+ "n_checks_ok": 78,
+ "seconds": 107.5
+}

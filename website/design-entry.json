@@ -1,0 +1,9 @@
+{
+ "slug": "provenanceguard-audit",
+ "institution": "Carnegie Mellon University",
+ "area": "AI safety: LLM agent guardrails (provenance analysis)",
+ "accent": "#1a2133",
+ "type_pairing": "Newsreader headings / Red Hat Text text and figures",
+ "archetype": "audit-ledger split: question and interval card first, then a gap ladder of 33 guard setups and a setup explorer",
+ "signature": "gap ladder: per guard setup, a line from the labelled error rate (graphite dot) to the label-free audit estimate (ochre ring), Agent-SafetyBench beside WorkBench"
+}

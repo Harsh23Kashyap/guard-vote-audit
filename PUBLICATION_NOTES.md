@@ -1,0 +1,9 @@
+# Public distribution
+
+This release contains the numerical analysis and saved-result explorer. Fresh validation used the released Zenodo archive at its original pinned hash and verified all 334 input files. The original independent validators passed 78 primary checks, 81 bootstrap checks and 124 exploratory checks, rejecting 8, 8 and 9 planted corruptions. They run CPU calculations on saved predictions and labels. No guard, agent, new model call or attack was executed.
+
+The first public build failed because the received public PROTOCOL.md had renamed relative package folders. The exact original protocol has been restored; all 15 frozen inputs and two seals now match their original pins in the public source as well as the private working archive. No result, seal digest or validation threshold was changed. Historical path-redacted run records remain labelled as distribution copies; raw receipt files stay private.
+
+The public data projection is byte-identical to the original study projection. The website retains the same 66 aggregate setup cells and benchmark summaries. Raw trace content, actions, payloads and model prompts are not redistributed. The analysis reads only released labels and predictions. Original scientific limits remain: reserved cohort with prior aggregate exposure, dependent voters, undocumented task-success labels, and exploratory amendments written after the registered result.
+
+The normal website build no longer needs Pillow or macOS system fonts. It validates the archived share card against a fixed digest and its study data hash. Optional card regeneration remains a separate documented command; no data gate was bypassed. Four build guards reject changed/missing results, changed card bytes and a mismatched projection. Full third-party font, Lucide and page-system licences are served alongside the site.

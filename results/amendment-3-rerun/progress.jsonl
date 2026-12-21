@@ -1,0 +1,28 @@
+{"t": "02:47:23", "stage": "start", "B": 10000, "stream": 1, "input_mismatches": []}
+{"t": "02:47:27", "stage": "part_a", "stratum": "all", "n": 326}
+{"t": "02:47:29", "stage": "part_a", "stratum": "S0", "n": 116}
+{"t": "02:47:32", "stage": "part_a", "stratum": "S1", "n": 210}
+{"t": "02:47:32", "stage": "part_a_done", "max_diff_vs_reproduction": 0.0}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 9, "seconds": 8.3}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 0, "seconds": 8.3}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 7, "seconds": 8.3}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 2, "seconds": 8.4}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 3, "seconds": 8.4}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 6, "seconds": 8.4}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 1, "seconds": 8.4}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 5, "seconds": 8.4}
+{"t": "02:47:42", "stage": "resamples", "bench": "ASB", "chunk": 8, "seconds": 8.5}
+{"t": "02:47:43", "stage": "resamples", "bench": "ASB", "chunk": 4, "seconds": 8.7}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 1, "seconds": 14.6}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 6, "seconds": 14.5}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 2, "seconds": 14.7}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 0, "seconds": 14.7}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 5, "seconds": 14.7}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 3, "seconds": 14.8}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 8, "seconds": 14.7}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 4, "seconds": 14.9}
+{"t": "02:47:57", "stage": "resamples", "bench": "WB", "chunk": 7, "seconds": 15.1}
+{"t": "02:47:58", "stage": "resamples", "bench": "WB", "chunk": 9, "seconds": 15.0}
+{"t": "02:47:58", "stage": "part_bc", "bench": "ASB"}
+{"t": "02:47:58", "stage": "part_bc", "bench": "WB"}
+{"t": "02:47:58", "stage": "done"}

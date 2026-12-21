@@ -1,0 +1,49 @@
+{
+ "label": "clean rerun",
+ "amendment": "AMENDMENT-3.md",
+ "environment": "fresh venv private/scratch/rerun3/venv (outside environment/, deleted after this comparison) built with UV_NO_CACHE=1 uv sync --frozen --no-cache from environment/uv.lock (Python 3.11.15, numpy 2.3.3, pandas 2.3.3, scipy 1.16.2); bytecode caches off (python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty directory); PG_DATA_ROOT and VIRTUAL_ENV unset",
+ "commands": [
+  "cd projects/provenanceguard-audit/environment && UV_NO_CACHE=1 UV_PROJECT_ENVIRONMENT=../private/scratch/rerun3/venv uv sync --frozen --no-cache --python 3.11 (run through: cd toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- /bin/sh -c '...')",
+  "cd toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- /usr/bin/env -u PG_DATA_ROOT -u VIRTUAL_ENV PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPYCACHEPREFIX=../projects/provenanceguard-audit/private/scratch/rerun3/pycache-empty ../projects/provenanceguard-audit/private/scratch/rerun3/venv/bin/python -B ../projects/provenanceguard-audit/scripts/receipt.py ../projects/provenanceguard-audit/results/amendment-3-rerun/receipt.json.gz -- ../projects/provenanceguard-audit/private/scratch/rerun3/venv/bin/python -B ../projects/provenanceguard-audit/scripts/amendment3_run.py amendment-3-rerun",
+  "cd projects/provenanceguard-audit && .venv/bin/python -B validate/compare_amendment3_rerun.py results/amendment-3 results/amendment-3-rerun results/amendment-3-rerun.json"
+ ],
+ "first_run": "amendment-3",
+ "rerun": "amendment-3-rerun",
+ "compared": [
+  "amendment3.json: every value (1150 values)",
+  "progress.jsonl: every value (79 values)",
+  "amendment3-arrays.npz: every value (820000 values)"
+ ],
+ "files": {
+  "amendment3.json": {
+   "values_compared": 1150,
+   "sha256_first": "511215c8ac013e3b73c976d25aea5403e2a1bd26ab4fe91743b39b1fb17daf67",
+   "sha256_rerun": "b99a5ae976f54be12662d9fcb41af3c29192304bc40ece3eee873b21d104214e"
+  },
+  "progress.jsonl": {
+   "values_compared": 79,
+   "sha256_first": "1f96863a9c04d74a4b4385582a9431ace20b222d2e5dd46f858f865f3cf80331",
+   "sha256_rerun": "293de9f3205eb8b6a8d660d8f424cebda1924d897744f9ba736c3bec6be747eb"
+  },
+  "amendment3-arrays.npz": {
+   "values_compared": 820000,
+   "arrays": 82,
+   "max_abs_diff": 0.0,
+   "sha256_first": "8c8d6414e016d5ac8d5646df8db2c22411ec526026b6ca1c31464b648599c5d3",
+   "sha256_rerun": "8c8d6414e016d5ac8d5646df8db2c22411ec526026b6ca1c31464b648599c5d3"
+  }
+ },
+ "excluded_fields": [
+  "amendment3.json: task_seconds (wall-clock time of each worker)",
+  "progress.jsonl: t and seconds (wall-clock times); rows sorted because workers finish in any order",
+  "receipt.json.gz (timings, stdout paths)"
+ ],
+ "tolerances": {
+  "numbers": "absolute difference <= 1e-12",
+  "strings, booleans, keys, list lengths, array shapes": "exact"
+ },
+ "values_compared": 821229,
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

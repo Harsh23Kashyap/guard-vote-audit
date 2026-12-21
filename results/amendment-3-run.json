@@ -1,0 +1,21 @@
+{
+ "ran": true,
+ "command": "cd toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- ../projects/provenanceguard-audit/.venv/bin/python ../projects/provenanceguard-audit/scripts/receipt.py ../projects/provenanceguard-audit/results/amendment-3/receipt.json.gz -- ../projects/provenanceguard-audit/.venv/bin/python ../projects/provenanceguard-audit/scripts/amendment3_run.py amendment-3",
+ "started": "2026-12-15T02:38:32+0530",
+ "finished": "2026-12-15T02:39:09+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/amendment-3/amendment3.json",
+  "results/amendment-3/amendment3-arrays.npz",
+  "results/amendment-3/progress.jsonl",
+  "results/amendment-3/receipt.json.gz"
+ ],
+ "receipts": 1,
+ "notes": {
+  "amendment": "AMENDMENT-3.md (exploratory, post-result); result text in AMENDMENT-3-RESULT.md",
+  "seal_check": "PASS for results/freeze.json and results/amendment-3-freeze.json before the run (python3 -m prt check-seal)",
+  "receipt_seconds": 36.729,
+  "built_in_checks": "unstratified WorkBench IR equals the sealed reproduction (max abs diff 0, Holm flags 33 of 33); Part B MAE arrays equal AMENDMENT-2 stream 1 (max abs diff 0)",
+  "first_run_record": "results/extension-run.json describes the sealed run and is unchanged"
+ }
+}

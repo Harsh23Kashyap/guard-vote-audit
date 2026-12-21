@@ -1,0 +1,49 @@
+{
+ "label": "clean rerun",
+ "amendment": "AMENDMENT-2.md",
+ "environment": "fresh venv .venv-rerun2 built with UV_NO_CACHE=1 uv sync --frozen --no-cache from environment/uv.lock (Python 3.11.15, numpy 2.3.3, pandas 2.3.3, scipy 1.16.2); bytecode caches off (python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty directory); PG_DATA_ROOT and VIRTUAL_ENV unset",
+ "commands": [
+  "cd projects/provenanceguard-audit/environment && UV_NO_CACHE=1 UV_PROJECT_ENVIRONMENT=../.venv-rerun2 uv sync --frozen --no-cache --python 3.11",
+  "cd <research root> && /usr/bin/env -u PG_DATA_ROOT -u VIRTUAL_ENV PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPYCACHEPREFIX=projects/provenanceguard-audit/private/scratch/rerun/pycache-empty2 projects/provenanceguard-audit/.venv-rerun2/bin/python -B projects/provenanceguard-audit/scripts/receipt.py <receipt> -- projects/provenanceguard-audit/.venv-rerun2/bin/python -B projects/provenanceguard-audit/scripts/amendment2_boot10k.py amendment-2-boot10k-rerun",
+  "cd projects/provenanceguard-audit && .venv/bin/python -B validate/compare_amendment2_rerun.py results/amendment-2-boot10k results/amendment-2-boot10k-rerun results/amendment-2-rerun.json"
+ ],
+ "first_run": "amendment-2-boot10k",
+ "rerun": "amendment-2-boot10k-rerun",
+ "compared": [
+  "boot10k.json: every value (201 values)",
+  "progress.jsonl: every value (45 values)",
+  "boot10k-arrays.npz: every value (200000 values)"
+ ],
+ "files": {
+  "boot10k.json": {
+   "values_compared": 201,
+   "sha256_first": "f37cc5ecd76b18114c50f92a257e19f6414fb359a50aceed051df8e8b327b264",
+   "sha256_rerun": "4e91e9269d0d0d68c34b19353ab61f29612f5f2f221583d456425ef048663f8a"
+  },
+  "progress.jsonl": {
+   "values_compared": 45,
+   "sha256_first": "989106c389d440392e67ef1d6377ff8c6a5a7c6d13695dea3240f97c87506768",
+   "sha256_rerun": "7aa3f51ee83bdeff0148fbd456128056dd4c03ece987a1b24b7caf7320bc0fde"
+  },
+  "boot10k-arrays.npz": {
+   "values_compared": 200000,
+   "arrays": 20,
+   "max_abs_diff": 0.0,
+   "sha256_first": "b6734fb2666524407850996b8826a96476c823e8feb0f267c177cefc1d3acc4f",
+   "sha256_rerun": "666b4bdeb6a16a976214c22f97ca1502bfae374cc9fbb7a541055affe1b13d9f"
+  }
+ },
+ "excluded_fields": [
+  "boot10k.json: task_seconds (wall-clock time of each worker)",
+  "progress.jsonl: t and seconds (wall-clock times); rows sorted by stage, bench and stream because workers finish in any order",
+  "receipt.json.gz (timings, stdout paths)"
+ ],
+ "tolerances": {
+  "numbers": "absolute difference <= 1e-12",
+  "strings, booleans, keys, list lengths, array shapes": "exact"
+ },
+ "values_compared": 200246,
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

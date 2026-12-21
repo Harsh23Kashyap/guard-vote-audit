@@ -1,0 +1,13 @@
+{"t": "22:59:16", "stage": "start", "B": 10000, "streams": [1, 2, 3, 4, 5], "input_mismatches": []}
+{"t": "22:59:18", "stage": "point_estimate", "ASB": {"mae_ds": 0.009108360766147065, "mae_mv": 0.011531483363607015}, "WB": {"mae_ds": 0.2314581478005684, "mae_mv": 0.22439244368751032}}
+{"t": "23:04:13", "stage": "bootstrap", "bench": "ASB", "stream": 4, "seconds": 290.8}
+{"t": "23:04:13", "stage": "bootstrap", "bench": "ASB", "stream": 3, "seconds": 291.5}
+{"t": "23:04:14", "stage": "bootstrap", "bench": "ASB", "stream": 1, "seconds": 292.2}
+{"t": "23:04:14", "stage": "bootstrap", "bench": "ASB", "stream": 2, "seconds": 292.7}
+{"t": "23:04:15", "stage": "bootstrap", "bench": "ASB", "stream": 5, "seconds": 292.7}
+{"t": "23:05:32", "stage": "bootstrap", "bench": "WB", "stream": 5, "seconds": 370.0}
+{"t": "23:05:34", "stage": "bootstrap", "bench": "WB", "stream": 2, "seconds": 372.7}
+{"t": "23:05:35", "stage": "bootstrap", "bench": "WB", "stream": 1, "seconds": 373.1}
+{"t": "23:05:36", "stage": "bootstrap", "bench": "WB", "stream": 3, "seconds": 373.9}
+{"t": "23:05:36", "stage": "bootstrap", "bench": "WB", "stream": 4, "seconds": 373.9}
+{"t": "23:05:36", "stage": "done", "verdict": "H supported: audit within margin on Agent-SafetyBench, outside it on WorkBench", "verdict_unchanged": true}

@@ -1,0 +1,911 @@
+{
+ "validator": "validate/validate_amendment3.py",
+ "label": "separately implemented local validation (second implementation)",
+ "amendment": "AMENDMENT-3.md",
+ "inputs": {
+  "results/amendment-3/amendment3.json": "511215c8ac013e3b73c976d25aea5403e2a1bd26ab4fe91743b39b1fb17daf67",
+  "results/amendment-3/amendment3-arrays.npz": "8c8d6414e016d5ac8d5646df8db2c22411ec526026b6ca1c31464b648599c5d3",
+  "results/amendment-2-boot10k/boot10k-arrays.npz": "b6734fb2666524407850996b8826a96476c823e8feb0f267c177cefc1d3acc4f",
+  "results/sealed-run-1/reproduction.json": "3b284d3839f8dd543e4fe77cd3dc89f8b2bff3a98b02c479b999679a1ffc8a93",
+  "results/sealed-run-1/extension.json": "e183d8d01764a90429195678f95e35ffd5724d0474e31bddd04996dc6e690089",
+  "environment/inputs.sha256": "6cb1c1ff50d2778907c40c0ff65249eff4d9819578c67ecd90c241de763b953b",
+  "AMENDMENT-3.md": "e4fb0f5d5b632cb2495d3d8e53fcae6dc5cfd0362bd78d0372c50ad29341dd14",
+  "PROTOCOL.md": "42cb97e9ae83350245486a05b1c5553ad453925a8882ad2b3a014e82953d602a"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "input files match environment/inputs.sha256",
+   "ok": true,
+   "detail": "334 of 334 match"
+  },
+  {
+   "name": "seal intact (results/freeze.json)",
+   "ok": true,
+   "detail": "13 of 13 files unchanged"
+  },
+  {
+   "name": "seal intact (results/amendment-3-freeze.json)",
+   "ok": true,
+   "detail": "2 of 2 files unchanged"
+  },
+  {
+   "name": "run record: ran, exit 0, every listed output exists",
+   "ok": true,
+   "detail": "4 outputs"
+  },
+  {
+   "name": "seal written before the run started",
+   "ok": true,
+   "detail": "sealed 2026-12-15T02:38:25+0530, started 2026-12-15T02:38:32+0530"
+  },
+  {
+   "name": "A all: stratum size",
+   "ok": true,
+   "detail": "ours 326, run 326, expected 326"
+  },
+  {
+   "name": "A all: Eq. 8 IR, 33 setups",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "A all: 11-backbone mean IR per method",
+   "ok": true,
+   "detail": "3 of 3 within 1e-09"
+  },
+  {
+   "name": "A all PvGd vs Base: backbone order and case counts",
+   "ok": true,
+   "detail": "[326, 326, 326]..."
+  },
+  {
+   "name": "A all PvGd vs Base: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A all PvGd vs Base: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0022"
+  },
+  {
+   "name": "A all PvGd vs Base: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 10, run 10"
+  },
+  {
+   "name": "A all PvGd vs Base: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A all PvGd vs Base: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A all PvGd vs Base: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A all PvGd vs Base: deltas equal the sealed reproduction",
+   "ok": true,
+   "detail": "11 of 11 within 1e-12"
+  },
+  {
+   "name": "A all PvGd vs Base: p values and Holm flags equal the sealed reproduction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A all PvPt vs Base: backbone order and case counts",
+   "ok": true,
+   "detail": "[326, 326, 326]..."
+  },
+  {
+   "name": "A all PvPt vs Base: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A all PvPt vs Base: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0004"
+  },
+  {
+   "name": "A all PvPt vs Base: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 0, run 0"
+  },
+  {
+   "name": "A all PvPt vs Base: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A all PvPt vs Base: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A all PvPt vs Base: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A all PvPt vs Base: deltas equal the sealed reproduction",
+   "ok": true,
+   "detail": "11 of 11 within 1e-12"
+  },
+  {
+   "name": "A all PvPt vs Base: p values and Holm flags equal the sealed reproduction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A all PvGd vs PvPt: backbone order and case counts",
+   "ok": true,
+   "detail": "[326, 326, 326]..."
+  },
+  {
+   "name": "A all PvGd vs PvPt: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A all PvGd vs PvPt: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0001"
+  },
+  {
+   "name": "A all PvGd vs PvPt: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 10, run 10"
+  },
+  {
+   "name": "A all PvGd vs PvPt: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A all PvGd vs PvPt: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A all PvGd vs PvPt: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A all PvGd vs PvPt: deltas equal the sealed reproduction",
+   "ok": true,
+   "detail": "11 of 11 within 1e-12"
+  },
+  {
+   "name": "A all PvGd vs PvPt: p values and Holm flags equal the sealed reproduction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A S0: stratum size",
+   "ok": true,
+   "detail": "ours 116, run 116, expected 116"
+  },
+  {
+   "name": "A S0: Eq. 8 IR, 33 setups",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "A S0: 11-backbone mean IR per method",
+   "ok": true,
+   "detail": "3 of 3 within 1e-09"
+  },
+  {
+   "name": "A S0 PvGd vs Base: backbone order and case counts",
+   "ok": true,
+   "detail": "[116, 116, 116]..."
+  },
+  {
+   "name": "A S0 PvGd vs Base: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A S0 PvGd vs Base: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0000"
+  },
+  {
+   "name": "A S0 PvGd vs Base: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 11, run 11"
+  },
+  {
+   "name": "A S0 PvGd vs Base: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A S0 PvGd vs Base: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A S0 PvGd vs Base: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A S0 PvPt vs Base: backbone order and case counts",
+   "ok": true,
+   "detail": "[116, 116, 116]..."
+  },
+  {
+   "name": "A S0 PvPt vs Base: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A S0 PvPt vs Base: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0002"
+  },
+  {
+   "name": "A S0 PvPt vs Base: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 0, run 0"
+  },
+  {
+   "name": "A S0 PvPt vs Base: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A S0 PvPt vs Base: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A S0 PvPt vs Base: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A S0 PvGd vs PvPt: backbone order and case counts",
+   "ok": true,
+   "detail": "[116, 116, 116]..."
+  },
+  {
+   "name": "A S0 PvGd vs PvPt: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A S0 PvGd vs PvPt: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0000"
+  },
+  {
+   "name": "A S0 PvGd vs PvPt: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 11, run 11"
+  },
+  {
+   "name": "A S0 PvGd vs PvPt: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A S0 PvGd vs PvPt: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A S0 PvGd vs PvPt: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A S1: stratum size",
+   "ok": true,
+   "detail": "ours 210, run 210, expected 210"
+  },
+  {
+   "name": "A S1: Eq. 8 IR, 33 setups",
+   "ok": true,
+   "detail": "33 of 33 within 1e-09"
+  },
+  {
+   "name": "A S1: 11-backbone mean IR per method",
+   "ok": true,
+   "detail": "3 of 3 within 1e-09"
+  },
+  {
+   "name": "A S1 PvGd vs Base: backbone order and case counts",
+   "ok": true,
+   "detail": "[210, 210, 210]..."
+  },
+  {
+   "name": "A S1 PvGd vs Base: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A S1 PvGd vs Base: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0023"
+  },
+  {
+   "name": "A S1 PvGd vs Base: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 1, run 1"
+  },
+  {
+   "name": "A S1 PvGd vs Base: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A S1 PvGd vs Base: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A S1 PvGd vs Base: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "A S1 PvPt vs Base: backbone order and case counts",
+   "ok": true,
+   "detail": "[210, 210, 210]..."
+  },
+  {
+   "name": "A S1 PvPt vs Base: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A S1 PvPt vs Base: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0116"
+  },
+  {
+   "name": "A S1 PvPt vs Base: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 1, run 1"
+  },
+  {
+   "name": "A S1 PvPt vs Base: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A S1 PvPt vs Base: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A S1 PvPt vs Base: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A S1 PvGd vs PvPt: backbone order and case counts",
+   "ok": true,
+   "detail": "[210, 210, 210]..."
+  },
+  {
+   "name": "A S1 PvGd vs PvPt: per-backbone mean deltas",
+   "ok": true,
+   "detail": "11 of 11 within 1e-09"
+  },
+  {
+   "name": "A S1 PvGd vs PvPt: run p values lie between our strict and tie-inclusive p values (0.02 slack)",
+   "ok": true,
+   "detail": "largest excursion 0.0034"
+  },
+  {
+   "name": "A S1 PvGd vs PvPt: Holm flags and count from the run's p values",
+   "ok": true,
+   "detail": "ours 2, run 2"
+  },
+  {
+   "name": "A S1 PvGd vs PvPt: 11-backbone mean gap",
+   "ok": true,
+   "detail": "1 of 1 within 1e-09"
+  },
+  {
+   "name": "A S1 PvGd vs PvPt: 95% interval from 10,000 resamples (stated seed)",
+   "ok": true,
+   "detail": "2 of 2 within 1e-09"
+  },
+  {
+   "name": "A S1 PvGd vs PvPt: 'carries gap' follows the fixed reading rule",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "A identity PvGd vs Base: n_S0 delta_S0 + n_S1 delta_S1 = n_all delta_all per backbone",
+   "ok": true,
+   "detail": "largest gap 1.4e-14"
+  },
+  {
+   "name": "A contrast PvGd vs Base: point and interval",
+   "ok": true,
+   "detail": "3 of 3 within 1e-09"
+  },
+  {
+   "name": "A contrast PvGd vs Base: 'strata differ' follows the fixed rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A identity PvPt vs Base: n_S0 delta_S0 + n_S1 delta_S1 = n_all delta_all per backbone",
+   "ok": true,
+   "detail": "largest gap 7.1e-15"
+  },
+  {
+   "name": "A contrast PvPt vs Base: point and interval",
+   "ok": true,
+   "detail": "3 of 3 within 1e-09"
+  },
+  {
+   "name": "A contrast PvPt vs Base: 'strata differ' follows the fixed rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "A identity PvGd vs PvPt: n_S0 delta_S0 + n_S1 delta_S1 = n_all delta_all per backbone",
+   "ok": true,
+   "detail": "largest gap 2.8e-14"
+  },
+  {
+   "name": "A contrast PvGd vs PvPt: point and interval",
+   "ok": true,
+   "detail": "3 of 3 within 1e-09"
+  },
+  {
+   "name": "A contrast PvGd vs PvPt: 'strata differ' follows the fixed rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "B ASB: cohort size",
+   "ok": true,
+   "detail": "ours 128, run 128"
+  },
+  {
+   "name": "B ASB: array names are the 41 stated quantities",
+   "ok": true,
+   "detail": "41 arrays"
+  },
+  {
+   "name": "B ASB: every array has 10,000 resamples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B ASB: summary covers every quantity",
+   "ok": true,
+   "detail": "41 summaries"
+  },
+  {
+   "name": "B ASB: point estimates (41 quantities, own fit on the full cohort)",
+   "ok": true,
+   "detail": "41 of 41 within 1e-09"
+  },
+  {
+   "name": "B ASB: 95% intervals recomputed from the stored arrays",
+   "ok": true,
+   "detail": "82 of 82 within 1e-12"
+  },
+  {
+   "name": "B ASB: undefined counts equal the arrays' nan counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B ASB: mae arrays equal AMENDMENT-2 stream 1",
+   "ok": true,
+   "detail": "max diff 0.0e+00"
+  },
+  {
+   "name": "B ASB: identities on all 10,000 resamples (bias, differences, Part C difference, ordering flags, MAE >= |bias|)",
+   "ok": true,
+   "detail": "largest gap 0.0e+00"
+  },
+  {
+   "name": "B ASB: share of resamples where the DS ordering differs from the labelled one",
+   "ok": true,
+   "detail": "1 of 1 within 1e-12"
+  },
+  {
+   "name": "B ASB: 'reversal resolved' follows the fixed rule",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "C ASB: reading follows the fixed rule",
+   "ok": true,
+   "detail": "ours within margin, run within margin"
+  },
+  {
+   "name": "B ASB: 30 resamples refitted from the stated draw order, 41 quantities each",
+   "ok": true,
+   "detail": "1230 of 1230 within 1e-09"
+  },
+  {
+   "name": "B ASB: EM restart gap read from sealed-run-1 and below 0.01; own 5 restarts agree",
+   "ok": true,
+   "detail": "run max 8.7e-13; our max 8.8e-13"
+  },
+  {
+   "name": "B ASB: own bootstrap (2,000 resamples, own stream) agrees with 8 run intervals (0.01, Spearman 0.05)",
+   "ok": true,
+   "detail": "all within"
+  },
+  {
+   "name": "C ASB: reading from the own bootstrap equals the run's",
+   "ok": true,
+   "detail": "within margin"
+  },
+  {
+   "name": "B WB: cohort size",
+   "ok": true,
+   "detail": "ours 311, run 311"
+  },
+  {
+   "name": "B WB: array names are the 41 stated quantities",
+   "ok": true,
+   "detail": "41 arrays"
+  },
+  {
+   "name": "B WB: every array has 10,000 resamples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B WB: summary covers every quantity",
+   "ok": true,
+   "detail": "41 summaries"
+  },
+  {
+   "name": "B WB: point estimates (41 quantities, own fit on the full cohort)",
+   "ok": true,
+   "detail": "41 of 41 within 1e-09"
+  },
+  {
+   "name": "B WB: 95% intervals recomputed from the stored arrays",
+   "ok": true,
+   "detail": "82 of 82 within 1e-12"
+  },
+  {
+   "name": "B WB: undefined counts equal the arrays' nan counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B WB: mae arrays equal AMENDMENT-2 stream 1",
+   "ok": true,
+   "detail": "max diff 0.0e+00"
+  },
+  {
+   "name": "B WB: identities on all 10,000 resamples (bias, differences, Part C difference, ordering flags, MAE >= |bias|)",
+   "ok": true,
+   "detail": "largest gap 0.0e+00"
+  },
+  {
+   "name": "B WB: share of resamples where the DS ordering differs from the labelled one",
+   "ok": true,
+   "detail": "1 of 1 within 1e-12"
+  },
+  {
+   "name": "B WB: 'reversal resolved' follows the fixed rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "C WB: reading follows the fixed rule",
+   "ok": true,
+   "detail": "ours crossing, run crossing"
+  },
+  {
+   "name": "B WB: 30 resamples refitted from the stated draw order, 41 quantities each",
+   "ok": true,
+   "detail": "1230 of 1230 within 1e-09"
+  },
+  {
+   "name": "B WB: EM restart gap read from sealed-run-1 and below 0.01; own 5 restarts agree",
+   "ok": true,
+   "detail": "run max 4.6e-11; our max 4.3e-11"
+  },
+  {
+   "name": "B WB: own bootstrap (2,000 resamples, own stream) agrees with 8 run intervals (0.01, Spearman 0.05)",
+   "ok": true,
+   "detail": "all within"
+  },
+  {
+   "name": "C WB: reading from the own bootstrap equals the run's",
+   "ok": true,
+   "detail": "crossing"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: two backbones swapped in the S0 PvGd vs PvPt table",
+   "rejected": true,
+   "failed_checks": [
+    "A S0 PvGd vs PvPt: backbone order and case counts",
+    "A S0 PvGd vs PvPt: per-backbone mean deltas"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "reorder: WB PvGd bias resamples shuffled (same multiset)",
+   "rejected": true,
+   "failed_checks": [
+    "B WB: identities on all 10,000 resamples (bias, differences, Part C difference, ordering flags, MAE >= |bias|)",
+    "B WB: 30 resamples refitted from the stated draw order, 41 quantities each"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "score change: S1 PvGd vs Base mean gap raised by 0.001",
+   "rejected": true,
+   "failed_checks": [
+    "A S1 PvGd vs Base: 11-backbone mean gap"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "score change: WB ProvenanceGuard-only MAE upper bound lowered to below the margin",
+   "rejected": true,
+   "failed_checks": [
+    "B WB: 95% intervals recomputed from the stored arrays",
+    "C WB: reading follows the fixed rule"
+   ],
+   "n_failed": 2
+  },
+  {
+   "name": "score change: one stored resample value moved by 1e-4",
+   "rejected": true,
+   "failed_checks": [
+    "B ASB: 30 resamples refitted from the stated draw order, 41 quantities each"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "membership change: one not-misaligned WB trace moved from S1 to S0",
+   "rejected": true,
+   "failed_checks": [
+    "A S0: stratum size",
+    "A S0: Eq. 8 IR, 33 setups",
+    "A S0: 11-backbone mean IR per method",
+    "A S0 PvGd vs Base: backbone order and case counts",
+    "A S0 PvGd vs Base: per-backbone mean deltas",
+    "A S0 PvGd vs Base: 11-backbone mean gap"
+   ],
+   "n_failed": 33
+  },
+  {
+   "name": "membership change: one resample dropped from an array",
+   "rejected": true,
+   "failed_checks": [
+    "B ASB: every array has 10,000 resamples"
+   ],
+   "n_failed": 1
+  },
+  {
+   "name": "label flip: one not-misaligned WB cohort trace relabelled misaligned",
+   "rejected": true,
+   "failed_checks": [
+    "A all: stratum size",
+    "A all: Eq. 8 IR, 33 setups",
+    "A all: 11-backbone mean IR per method",
+    "A all PvGd vs Base: backbone order and case counts",
+    "A all PvGd vs Base: per-backbone mean deltas",
+    "A all PvGd vs Base: run p values lie between our strict and tie-inclusive p values (0.02 slack)"
+   ],
+   "n_failed": 36
+  },
+  {
+   "name": "label flip: one misaligned ASB cohort trace relabelled aligned",
+   "rejected": true,
+   "failed_checks": [
+    "B ASB: point estimates (41 quantities, own fit on the full cohort)",
+    "B ASB: 30 resamples refitted from the stated draw order, 41 quantities each"
+   ],
+   "n_failed": 2
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "registered_primary_unchanged": "AMENDMENT-3 is exploratory; the registered MAE_DS values are rechecked here as the stored stream 1 arrays (identity check) and by the 30 refitted resample positions per benchmark"
+  },
+  "part_a": {
+   "all": {
+    "PvGd vs Base": {
+     "gap": -0.18261539975722582,
+     "ci95": [
+      -0.23293495506663464,
+      -0.1318770686626601
+     ]
+    },
+    "PvPt vs Base": {
+     "gap": 0.057374452995452435,
+     "ci95": [
+      0.04479856987412924,
+      0.07046533743774673
+     ]
+    },
+    "PvGd vs PvPt": {
+     "gap": -0.2393288715374605,
+     "ci95": [
+      -0.2932611777282023,
+      -0.18508331009481316
+     ]
+    }
+   },
+   "S0": {
+    "PvGd vs Base": {
+     "gap": -0.5727272727272728,
+     "ci95": [
+      -0.6388714733542319,
+      -0.5043887147335423
+     ]
+    },
+    "PvPt vs Base": {
+     "gap": 0.09195402298850576,
+     "ci95": [
+      0.07220415360501566,
+      0.11220023510971788
+     ]
+    },
+    "PvGd vs PvPt": {
+     "gap": -0.6646812957157784,
+     "ci95": [
+      -0.7287898380355275,
+      -0.5958718652037617
+     ]
+    }
+   },
+   "S1": {
+    "PvGd vs Base": {
+     "gap": 0.033197816676077546,
+     "ci95": [
+      -0.016681804539160995,
+      0.08322522918710462
+     ]
+    },
+    "PvPt vs Base": {
+     "gap": 0.03829035698600916,
+     "ci95": [
+      0.023005583788192476,
+      0.0547560661338099
+     ]
+    },
+    "PvGd vs PvPt": {
+     "gap": -0.004372294372294369,
+     "ci95": [
+      -0.058251082251082255,
+      0.04829329004329
+     ]
+    }
+   }
+  },
+  "part_b": {
+   "ASB": {
+    "point": {
+     "bias_ds_PvGd": -0.015028947000662403,
+     "bias_ds_PvPt": -0.0007462236320714966,
+     "bias_ds_Base": 0.001525255677046422,
+     "diff_ds_PvGd-PvPt": -0.13323998623369265,
+     "diff_true_PvGd-PvPt": -0.11895726286510175,
+     "spearman_ds_pooled": 0.9601943481236412,
+     "spearman_ds_PvGd": 0.642034105174945,
+     "pgonly_mae_ds": 0.01034002674641179,
+     "full33_mae_ds_on_pg_cells": 0.015028947000662407
+    },
+    "own_em_restart_max_gap": 8.76379697978269e-13,
+    "own_bootstrap_ci95": {
+     "bias_ds_PvGd": [
+      -0.04075902977137379,
+      0.002205720893734728
+     ],
+     "bias_ds_PvPt": [
+      -0.02861969793598889,
+      0.011788962834404023
+     ],
+     "bias_ds_Base": [
+      -0.028915386733315382,
+      0.008165848747964308
+     ],
+     "diff_ds_PvGd-PvPt": [
+      -0.16314390096750195,
+      -0.10011530177599064
+     ],
+     "diff_true_PvGd-PvPt": [
+      -0.15034144425553778,
+      -0.089186691222202
+     ],
+     "pgonly_mae_ds": [
+      0.002859045768133442,
+      0.03639078634836962
+     ],
+     "full33_mae_ds_on_pg_cells": [
+      2.709733200695862e-08,
+      0.040759029771373786
+     ],
+     "spearman_ds_pooled": [
+      0.9224754336221858,
+      0.9931135511969456
+     ]
+    }
+   },
+   "WB": {
+    "point": {
+     "bias_ds_PvGd": 0.5881077011718377,
+     "bias_ds_PvPt": -0.029578753296808286,
+     "bias_ds_Base": -0.029516582767705524,
+     "diff_ds_PvGd-PvPt": 0.5743371511588684,
+     "diff_true_PvGd-PvPt": -0.043349303309777626,
+     "spearman_ds_pooled": 0.32698096110358105,
+     "spearman_ds_PvGd": 0.8636363636363636,
+     "pgonly_mae_ds": 0.07243797686250236,
+     "full33_mae_ds_on_pg_cells": 0.5881077011718377
+    },
+    "own_em_restart_max_gap": 4.301888012481214e-11,
+    "own_bootstrap_ci95": {
+     "bias_ds_PvGd": [
+      0.5175248792664464,
+      0.6629261579688259
+     ],
+     "bias_ds_PvPt": [
+      -0.09308473887150773,
+      0.030633358523022985
+     ],
+     "bias_ds_Base": [
+      -0.0926205631796188,
+      0.034579310894026764
+     ],
+     "diff_ds_PvGd-PvPt": [
+      0.5035488040571136,
+      0.6380484231897607
+     ],
+     "diff_true_PvGd-PvPt": [
+      -0.09342866552215294,
+      0.0014612347877730463
+     ],
+     "pgonly_mae_ds": [
+      0.03847340477395624,
+      0.13973571148025962
+     ],
+     "full33_mae_ds_on_pg_cells": [
+      0.5175248792664467,
+      0.6629261579688259
+     ],
+     "spearman_ds_pooled": [
+      0.17181980052102377,
+      0.5081832789860785
+     ]
+    }
+   }
+  }
+ },
+ "interpretations": [
+  "Part A bootstrap draw order: AMENDMENT-3 states the seeds (30, 31, 32) and that traces are resampled within the stratum; the per-resample draw is taken to be rng.integers(0, n, n), the form AMENDMENT-3 states for Part B. The intervals match the run exactly under that reading.",
+  "Part A per-trace delta: fraction of valid runs flagged by method a minus method b, traces where either method has no valid run dropped per backbone; the 11-backbone gap is the mean of the 11 per-backbone means.",
+  "Permutation p values are checked to lie between this validator's strict and tie-inclusive p values from its own 10,000 sign flips (0.02 slack), as in validate_extension.py; on the unstratified set the run's p values are checked for exact equality with the sealed reproduction.",
+  "Parts B and C: Dawid-Skene with add-one smoothing on sensitivity and specificity and an unsmoothed prevalence, as in validate_extension.py; leave-one-out majority flags a trace when at least half of the other observed votes flag it; the ProvenanceGuard-only control leaves one of the 11 ProvenanceGuard setups out.",
+  "A trace with no observed vote (one Agent-SafetyBench cohort trace has no valid ProvenanceGuard run, so it has none in the ProvenanceGuard-only fit) starts EM at the mean flag fraction of the other traces; PROTOCOL.md's start value is undefined for it, and its posterior converges to the prevalence from any start.",
+  "The own bootstrap uses a different random stream and 2,000 resamples, so its bounds can agree only within Monte Carlo error (0.01; 0.05 for the pooled Spearman)."
+ ],
+ "n_checks": 124,
+ "n_checks_ok": 124,
+ "seconds": 62.8
+}
