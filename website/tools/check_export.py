@@ -43,15 +43,15 @@ def main(path):
     for setup in setups:
         for field in FIELDS:
             value = setup.get(field)
-            if type(value) not in (int, float) or not math.isfinite(value):
-                return [f"{field} must be a finite number"]
+            if type(value) not in (int, float) or not 0 <= value <= 1 or not math.isfinite(value):
+                return [f"{field} must be a finite number from zero to one"]
         if rec["benchmark"] == "WB":
             split = setup.get("ir_by_stratum")
             if not isinstance(split, dict) or any(
-                type(split.get(k)) not in (int, float) or not math.isfinite(split[k])
+                type(split.get(k)) not in (int, float) or not 0 <= split[k] <= 1 or not math.isfinite(split[k])
                 for k in STRATA
             ):
-                return ["WorkBench IR values must be a finite numeric object"]
+                return ["WorkBench IR values must be a numeric object with rates from zero to one"]
     problems = []
     for key in ("schema", "package_version", "data_sha256", "claim_ids", "exported_at", "kind", "benchmark", "setups", "source"):
         if key not in rec:
@@ -125,7 +125,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     try:
         found = main(sys.argv[1])
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError) as exc:
         found = [str(exc)]
     for p in found:
         print("FAIL", p)
