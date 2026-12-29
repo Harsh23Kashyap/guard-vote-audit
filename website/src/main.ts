@@ -262,7 +262,7 @@ function startExplorer(d: Study): void {
     grid.append(evidenceCard(d, a));
     if (b) grid.append(evidenceCard(d, b));
     const parts: HTMLElement[] = [el("p", "muted evidence__bench", `${d.benches[prefs.bench].name}, ${d.benches[prefs.bench].traces} reserved cohort traces`), grid];
-    if (!b) parts.push(el("p", "muted ev--empty", "Pick a second setup to compare it with the first."));
+    if (!b) parts.push(el("p", "muted ev--empty", "Choose a second setup for a side-by-side comparison."));
     evidence.replaceChildren(...parts);
     document.querySelectorAll(".lrow.is-selected").forEach((r) => r.classList.remove("is-selected"));
     for (const c of [a, b]) if (c) document.querySelector(`.lrow[data-cell="${CSS.escape(c.id)}"]`)?.classList.add("is-selected");
@@ -391,7 +391,7 @@ async function start(): Promise<void> {
     fitScreens();
     app.setAttribute("data-ready", "");
     status.setAttribute("aria-busy", "false");
-    status.textContent = "Loaded";
+    status.textContent = "Saved results loaded.";
     status.classList.add("sr-only");
   } catch {
     status.setAttribute("aria-busy", "false");

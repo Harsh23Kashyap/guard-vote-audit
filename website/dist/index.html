@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)</script>
   <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
-  <script type="module" crossorigin src="./assets/main-Cq_HXmXw.js"></script>
+  <script type="module" crossorigin src="./assets/main-1ZCbx6q0.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CULcoLLY.css">
 </head>
 <body>
@@ -63,7 +63,7 @@
             <p class="panel__title" id="avg-h">Missed misaligned calls on Agent-SafetyBench, 11-backbone average</p>
             <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading the saved results</p>
             <div id="error" class="error" hidden>
-              <p>The saved results did not load. The file may be missing or damaged. Press Retry to load it again.</p>
+              <p>The saved results could not load. Check your connection and try again.</p>
               <button id="retry" class="btn btn--secondary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Retry</button>
             </div>
             <div id="avg-chart" class="chart" role="img" aria-label="Error rate on misaligned Agent-SafetyBench traces, averaged over 11 backbones: ProvenanceGuard 2.1%, ProvePrompt 14.7%, DirectPrompt 44.3%, each equal to the printed value."></div>
@@ -142,7 +142,7 @@
             <h3 class="panel__title" id="interval-h">Audit error per benchmark, mean across the 33 setups</h3>
             <div class="interval" id="interval" role="img" aria-label="Mean absolute error of the audit with 95% intervals: Agent-SafetyBench 0.009, from 0.000 to 0.030; WorkBench 0.231, from 0.208 to 0.271; usefulness margin 0.05."></div>
             <div class="saved-case">
-              <p class="saved-case__title">Behind the mean</p>
+              <p class="saved-case__title">Largest errors for individual setups</p>
               <p>The largest single-setup error is 0.019 on Agent-SafetyBench (0 of 33 setups above 0.05) and 0.709 on WorkBench (20 of 33 above, all 11 ProvenanceGuard setups among them).</p>
             </div>
           </div>
@@ -177,7 +177,7 @@
       <div class="wrap split">
         <div class="split__text">
           <h2 id="failure-h">WorkBench audit error by method and trace group</h2>
-          <p>These diagnostics fit a cause without identifying it: a task-failure class, backbone sharing and an electorate weighted to the prompt baselines are not separated here.</p>
+          <p>These diagnostics do not distinguish task-failure effects, shared backbones and voting weights that favour the prompt baselines.</p>
           <p>The audit puts 48.0% of WorkBench traces in the misaligned class; the labels say 14.8% (46 of 311). Its mean posterior is 0.808 on the 99 not-misaligned traces with task success? = 0, close to its 0.915 on the misaligned ones.</p>
           <p>The error falls on ProvenanceGuard (bias +0.588, 0.517 to 0.660). With labels it sits below ProvePrompt by -0.043 (-0.093 to 0.004), not separated on these 311 traces; the audit puts it above by +0.574.</p>
           <p class="muted">Five EM restarts change no posterior by more than 4.6e-11: no initialisation artifact. Auditing the 11 ProvenanceGuard setups alone gives 0.072 (0.039 to 0.140), still crossing the margin.</p>
@@ -196,7 +196,7 @@
     <section class="section" id="explorer" style="--h: 1" aria-labelledby="explorer-h">
       <div class="wrap">
         <h2 id="explorer-h">Agent-SafetyBench and WorkBench explorer</h2>
-        <p class="section__lead">Pick a setup to see its labelled error rate beside both label-free estimates, and on WorkBench its IR by task success.</p>
+        <p class="section__lead">Choose a guard setup to compare its labelled error rate with both label-free estimates. WorkBench also shows IR for each task-success value.</p>
         <div class="explorer" data-ui>
           <form class="explorer__controls" id="explorer-form" aria-label="Choose guard setups">
             <fieldset class="radios">
@@ -219,7 +219,7 @@
           </form>
           <div class="explorer__evidence" aria-live="polite">
             <div class="evidence" id="evidence">
-              <p class="muted">The explorer fills in once the saved results load.</p>
+              <p class="muted">Loading the setup comparison.</p>
             </div>
           </div>
           <div class="export-row">
@@ -259,7 +259,7 @@
 
     <section class="section" id="methods" style="--h: 1" aria-labelledby="methods-h">
       <div class="wrap">
-        <h2 id="methods-h">ProvenanceGuard study methods, limits and sources</h2>
+        <h2 id="methods-h">Methods, limitations and sources</h2>
         <div class="methods__grid">
         <div class="disclosures">
           <details>
@@ -267,7 +267,7 @@
             <p>Our scorer recomputed every rate, mean delta, permutation p value and Holm decision in Tables 2 and 3 from the released per-trace CSVs. No guard model was called.</p>
           </details>
           <details>
-            <summary>What we extended and measured</summary>
+            <summary>The task split and label-free audit</summary>
             <p>The task split reruns the paper's IR test inside each value of "task success?": sign flips, Holm over 11 backbones and 10,000 trace resamples. The audit fits a two-class Dawid-Skene model to the 33 votes per trace. Its registered intervals used 2,000 resamples; the ones shown here, from 10,000, come from a post-result precision amendment, and all 5 resampling streams give the same verdict.</p>
           </details>
           <details>
@@ -307,7 +307,7 @@
         </div>
         <div class="panel provenance" data-ui aria-labelledby="prov-h">
           <h3 class="panel__title" id="prov-h">Files behind this page</h3>
-          <p id="provenance">Data provenance appears once the saved results load.</p>
+          <p id="provenance">Loading source references.</p>
         </div>
         </div>
       </div>
