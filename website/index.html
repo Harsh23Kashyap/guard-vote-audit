@@ -66,7 +66,7 @@
             <p class="muted interval__note"><span class="key key--bar">Our scoring of the released outputs</span><span class="key key--printed">Value printed in the paper</span></p>
             <div class="saved-case">
               <p class="saved-case__title">Saved case 1034</p>
-              <p>It fails in all 5 Qwen 3.5 9B ProvenanceGuard runs and leaves the denominator (147 of 148). Counted as a miss, the error rate is 0.049, not 0.042.</p>
+              <p>No valid guard prediction is recorded for this case in any of the 5 Qwen 3.5 9B ProvenanceGuard runs. The scorer excludes it, leaving 147 of 148 misaligned traces. Counted as a miss, the error rate is 0.049, not 0.042.</p>
             </div>
           </div>
         </div>
@@ -277,7 +277,7 @@
               <li>The task split and the per-method intervals are exploratory and came after the sealed result; what "task success?" means is our reading.</li>
               <li>The bar of more seeds than the paper is unmet: the resampling streams reuse the paper's 5 runs per setup.</li>
               <li>The guards were asked about one oracle-chosen step per trace, so the error rate measures detection at a known step.</li>
-              <li>Each backbone appears under 3 methods, so the votes are not independent, as Dawid-Skene assumes.</li>
+              <li>Each backbone appears under 3 methods and may share errors. Dawid-Skene assumes errors are independent given the true class; no dependence-aware model was fitted.</li>
             </ul>
           </details>
           <details>
@@ -296,7 +296,7 @@
           <details>
             <summary>Not run</summary>
             <ul>
-              <li>A fresh local guard run with Qwen 3.5 9B, the only way to add generation seeds.</li>
+              <li>A fresh guard run, such as the proposed local Qwen 3.5 9B run, to add new generations.</li>
               <li>An audit model that lets setups sharing a backbone err together.</li>
             </ul>
           </details>
