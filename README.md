@@ -1,5 +1,9 @@
 # A label-free miss-rate audit of ProvenanceGuard's guard setups
 
+[Open the website](https://harsh-guard-vote-audit.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/guard-vote-audit)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md)
+
 This project re-scores the released outputs of "Safeguarding LLM Agents from Misalignment through Provenance Analysis" (She, Liang, Kang, ASE 2026, arXiv:2607.01236v2) and adds measurements the paper does not make. Everything was computed on a laptop CPU from the authors' released files; no guard model was called.
 
 ## The question
